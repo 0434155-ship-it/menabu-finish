@@ -24,6 +24,7 @@ function route(initial){
    }
    key = 'catalog';
  }
+ else if(key==='sets'){selectCategory('sets');key='catalog'}
  else if(key==='exclusive'){selectCategory('exclusive');key='catalog'}
  else if(key==='catalog' && cat==='exclusive'){selectCategory('bread')}
  if(!Object.hasOwn(names,key)||(SEASONAL[key]&&!SEASONAL[key].open))key='top';
