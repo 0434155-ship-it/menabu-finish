@@ -32,7 +32,7 @@ function route(initial){
  const separate=separateAreas.has(areaKey);
  document.body.dataset.view=key in SEASONAL?key:'home';document.body.classList.toggle('opt-page',areaKey==='wholesale');
  areas.forEach(a=>{a.hidden=separate?a.dataset.area!==areaKey:separateAreas.has(a.dataset.area)});
- el('breadcrumbs').hidden=!separate || areaKey==='specialty';el('crumbName').textContent=names[key]||'';
+ el('breadcrumbs').hidden=!separate || ['specialty','wholesale'].includes(areaKey);el('crumbName').textContent=names[key]||'';
  const section = key === 'awards' ? 'about' : areaKey;
  document.querySelectorAll('header nav a').forEach(a=>{if(a.hash==='#'+section)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
  menu(false);
@@ -131,70 +131,6 @@ function pauseReel(value) {
 pauseReel(reelPaused);
 reelPause.addEventListener('click', () => pauseReel(!reelPaused));
 reducedMotion.addEventListener('change', event => pauseReel(event.matches));
-
-// Лента продукции на публичной странице для партнёров.
-const tradeFilm = el('tradeShelf');
-const tradeFrames = Array.from(tradeFilm.querySelectorAll('figure'));
-const tradePause = el('tradePause');
-let tradePlaying = !reducedMotion.matches;
-let tradeVisible = false;
-let tradeTimer;
-
-function moveTradePage(direction) {
-  const step = tradeFrames[1].offsetLeft - tradeFrames[0].offsetLeft;
-  if (!step) return;
-  const count = Number(getComputedStyle(tradeFilm).getPropertyValue('--shelf-count'));
-  const last = Math.max(tradeFrames.length - count, 0);
-  const first = Math.min(last, Math.round(tradeFilm.scrollLeft / step));
-  let next;
-  if (direction > 0) next = first === last ? 0 : Math.min(first + count, last);
-  else next = first === 0 ? last : Math.max(first - count, 0);
-  tradeFilm.scrollTo({left:next * step, behavior:reducedMotion.matches ? 'instant' : 'smooth'});
-}
-
-function scheduleTradePage() {
-  clearTimeout(tradeTimer);
-  if (!tradePlaying || !tradeVisible || document.hidden) return;
-  tradeTimer = setTimeout(() => {
-    moveTradePage(1);
-    scheduleTradePage();
-  }, 6500);
-}
-
-function playTrade(playing) {
-  tradePlaying = playing;
-  tradePause.dataset.paused = String(!playing);
-  tradePause.setAttribute('aria-label', playing ? 'Приостановить ленту продукции' : 'Запустить ленту продукции');
-  scheduleTradePage();
-}
-
-function stepTrade(direction) {
-  playTrade(false);
-  moveTradePage(direction);
-}
-el('tradePrev').onclick = () => stepTrade(-1);
-el('tradeNext').onclick = () => stepTrade(1);
-tradePause.onclick = () => playTrade(!tradePlaying);
-tradeFilm.addEventListener('pointerdown', () => playTrade(false), {passive:true});
-tradeFilm.addEventListener('wheel', event => { if (event.deltaX || event.shiftKey) playTrade(false); }, {passive:true});
-tradeFilm.addEventListener('keydown', event => {
-  if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
-  event.preventDefault();
-  stepTrade(event.key === 'ArrowLeft' ? -1 : 1);
-});
-if ('IntersectionObserver' in window) {
-  new IntersectionObserver(([entry]) => {
-    tradeVisible = entry.isIntersecting;
-    scheduleTradePage();
-  }).observe(tradeFilm);
-} else {
-  const checkTradeRoute = () => { tradeVisible = !el('wholesale').hidden; scheduleTradePage(); };
-  document.addEventListener('bakeryroute', checkTradeRoute);
-  checkTradeRoute();
-}
-document.addEventListener('visibilitychange', scheduleTradePage);
-reducedMotion.addEventListener('change', event => playTrade(!event.matches));
-playTrade(tradePlaying);
 
 const groups=window.MENU_GROUPS,details=window.MENU_DETAIL,cats=el('foodCats'),list=el('dishList'),card=el('dishCard'),slot=el('deskDish'),dlg=el('menuDialog'),mobile=matchMedia('(max-width:760px)');
 let group=0,chosen=2,unfold=false;
