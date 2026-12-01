@@ -135,8 +135,10 @@ function card(p){
   const media = productViews(p.id, vi);
   const detail = media.length > 1;
   const primary = media[0];
+  const thumbnail = p.id === 'set-basket' && primary === 'muka/catalog/gift-basket-dark.jpg'
+    ? 'muka/catalog/gift-basket-4x3.jpg' : primary;
   const hint = detail ? `<button type="button" class="photo-hint" data-photo="${p.id}" data-photo-index="1" aria-haspopup="dialog">${esc(viewLabel(media[1], 1))}</button>` : '';
-  const ph = primary ? `<button type="button" class="ph has-img catalog-photo" data-photo="${p.id}" data-photo-index="0" aria-haspopup="dialog" aria-label="Увеличить фото — ${esc(p.n)}">${tag}${cardImage(primary, p.n)}</button>` : `<div class="ph">${tag}<svg aria-hidden="true"><use href="#${icon}"/></svg></div>`;
+  const ph = primary ? `<button type="button" class="ph has-img catalog-photo" data-photo="${p.id}" data-photo-index="0" aria-haspopup="dialog" aria-label="Увеличить фото — ${esc(p.n)}">${tag}${cardImage(thumbnail, p.n)}</button>` : `<div class="ph">${tag}<svg aria-hidden="true"><use href="#${icon}"/></svg></div>`;
   const ingredients = vr.ingredients || p.ingredients;
   const composition = `<details class="product-ingredients"><summary>${p.c==='sets'?'Наполнение':'Состав'}</summary><p>${esc(ingredients)}</p></details>`;
   return `<article class="card${p.c==='sets'?' set-card':''}" data-card="${p.id}"><div class="catalog-media">${ph}${hint}</div>
