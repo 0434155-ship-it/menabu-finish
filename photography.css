@@ -530,7 +530,7 @@
 
 #wholesale .trade-range {
   margin-inline: 0;
-  padding: clamp(24px, 4vw, 56px) 0;
+  padding: 0;
   min-height: 0;
   grid-template-columns: minmax(0, 1fr);
   grid-template-areas: "title" "points";
@@ -552,4 +552,40 @@
 }
 @media (max-width: 480px) {
   #wholesale .trade-audiences { grid-template-columns: minmax(0, 1fr); }
+}
+
+#wholesale .trade-content {
+  padding-block: clamp(20px, 2.4vw, 36px) 0;
+  --section-gap: clamp(22px, 2.5vw, 38px);
+}
+#wholesale .trade-content #tradeWhyTitle { color: var(--wine); }
+#wholesale .trade-why::after,
+#wholesale .trade-oven-photo::after { content: none; }
+#wholesale .trade-oven-photo img {
+  object-fit: cover;
+  object-position: center 63%;
+}
+#wholesale .trade-scene img {
+  width: 100%;
+  max-width: none;
+  object-fit: cover;
+}
+@media (min-width: 761px) {
+  #wholesale .trade-scene {
+    inset: 0 0 0 auto;
+    width: min(64%, clamp(794px, 58.32vw, 1102px));
+  }
+  #wholesale .trade-scene::before {
+    background: linear-gradient(90deg, #211914, rgba(33,25,20,.78) 11%, transparent 32%);
+  }
+  #wholesale .trade-oven-photo { width: 50%; }
+}
+@media (max-width: 760px) {
+  #wholesale .trade-scene::before {
+    background: linear-gradient(0deg, #211914, transparent 17%);
+  }
+  #wholesale .trade-oven-photo img { aspect-ratio: 3 / 2; }
+  #wholesale .trade-why {
+    grid-template-areas: "title" "points" "photo";
+  }
 }
