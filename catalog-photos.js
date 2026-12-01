@@ -494,5 +494,8 @@ window.CATALOG_VIEWS = {
     [
       "muka/catalog/17-4.webp"
     ]
-  ]
+  ],
+  "set-eclairs": [["img/2093_1.jpg"]],
+  "set-spheres": [["muka/catalog/12-1.webp"]],
+  "set-cookies": [["muka/catalog/36-1.webp"]]
 };
