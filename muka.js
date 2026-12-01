@@ -32,7 +32,7 @@ function route(initial){
  const separate=separateAreas.has(areaKey);
  document.body.dataset.view=key in SEASONAL?key:'home';document.body.classList.toggle('opt-page',areaKey==='wholesale');
  areas.forEach(a=>{a.hidden=separate?a.dataset.area!==areaKey:separateAreas.has(a.dataset.area)});
- el('breadcrumbs').hidden=!separate;el('crumbName').textContent=names[key]||'';
+ el('breadcrumbs').hidden=!separate || areaKey==='specialty';el('crumbName').textContent=names[key]||'';
  const section = key === 'awards' ? 'about' : areaKey;
  document.querySelectorAll('header nav a').forEach(a=>{if(a.hash==='#'+section)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
  menu(false);
