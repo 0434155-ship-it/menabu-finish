@@ -4,7 +4,9 @@
 <style>
 #catalog :is([data-card="set-shell-desserts"], [data-card="set-spheres"]) .catalog-media img { object-fit:contain; }
 #catalog #grid [data-card="set-basket"] .ph.catalog-photo img { --photo-fit:cover; --photo-focus:center; }
-</style></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true">
+</style><link rel="stylesheet" href="specialty.css?v=publication-1">
+<script src="specialty.js?v=publication-1" defer></script>
+</head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
     <filter id="greek-salad-light" color-interpolation-filters="sRGB">
       <feComponentTransfer>
@@ -126,14 +128,59 @@
 <dl class="nutrition" aria-label="Калорийность, белки, жиры и углеводы" id="dishNutrition"><div><dt>Калории</dt><dd id="dishK"></dd></div><div><dt>Белки</dt><dd id="dishB"></dd></div><div><dt>Жиры</dt><dd id="dishF"></dd></div><div><dt>Углеводы</dt><dd id="dishC"></dd></div></dl>
 <p class="nutrition-note" id="dishNutritionNote" hidden>Вес порции и КБЖУ в меню пекарни не указаны.</p><p class="dish-allergy"><strong>Аллергены по меню:</strong> <span id="dishAllergens"></span></p>
 <div class="dish-pager"><button id="prevDish" type="button" aria-label="Предыдущее блюдо">←</button><button id="nextDish" type="button" aria-label="Следующее блюдо">→</button><span id="dishCounter"></span></div>
-</article></div></div><span class="visually-hidden" id="dishStatus" role="status" aria-live="polite"></span></div></section><section class="specialty" id="specialty" data-area="specialty" hidden aria-labelledby="specialtyHeading">
- <div class="shell coffee-layout"><figure class="coffee-photo"><img src="muka/coffee/filter.webp" alt="Стеклянный сервер с кофе и стакан на деревянной стойке пекарни" loading="lazy" width="633" height="950"></figure>
- <div class="coffee-copy"><div class="section-label"><i></i> Кофе в пекарне</div><h2 id="specialtyHeading">Спешелти</h2>
- <p class="coffee-intro">К утренней булочке — короткий эспрессо. К неторопливому завтраку — чашка фильтра или кофе, заваренный вручную в воронке оригами.</p>
- <dl class="coffee-list"><div><dt>Эспрессо</dt><dd><span>60 мл</span><b>260 ₽</b></dd></div>
- <div><dt>Фильтр</dt><dd><span>200 / 300 мл</span><b>290 / 390 ₽</b></dd></div>
- <div><dt>Оригами</dt><dd><span>Ручное заваривание</span><b>320 ₽</b></dd></div></dl>
- </div></div></section><section class="block season" id="stollen" data-area="stollen">
+</article></div></div><span class="visually-hidden" id="dishStatus" role="status" aria-live="polite"></span></div></section><section class="specialty coffee-page" id="specialty" data-area="specialty" hidden aria-labelledby="hero-title">
+<section class="hero" aria-labelledby="hero-title"><div>
+  <div class="eyebrow">Между Нами Булочками / Specialty coffee</div>
+  <h1 id="hero-title">Спешелти в пекарне</h1>
+  <p>Эспрессо на зерне WEST 4, фильтр и оригами, заваренный вручную.</p>
+</div></section>
+<section class="section" id="notes" aria-labelledby="notes-title">
+  <div class="eyebrow">Дегустации нашего шеф-бариста</div><h2 id="notes-title">Что в чашке?</h2>
+  <div class="grid">
+    <article class="card"><div class="index">Кения</div><h3>Зелёное яблоко</h3><div class="card-art apple" aria-hidden="true"></div></article>
+    <article class="card"><div class="index">Бразилия</div><h3>Молочный шоколад</h3><div class="card-art chocolate" aria-hidden="true"></div></article>
+    <article class="card"><div class="index">Китай</div><h3>Яркий лимон</h3><div class="card-art lemon" aria-hidden="true"></div></article>
+  </div>
+</section>
+<section class="feature" aria-labelledby="feature-title">
+  <div class="photo" role="img" aria-label="Фильтр-кофе в стеклянном сервере на стойке пекарни"></div>
+  <article><div class="eyebrow">Кофе в пекарне</div><h2 id="feature-title">От эспрессо<br>до оригами.</h2><p>Для эспрессо выбираем зерно WEST 4. Фильтр завариваем капельным способом,<br>а&nbsp;оригами&nbsp;— вручную в ребристой воронке.</p></article>
+</section>
+<section class="quote motto" aria-labelledby="motto-title">
+  <div class="motto-layout">
+    <div class="motto-copy">
+      <span class="motto-mark" aria-hidden="true">«</span>
+      <p class="eyebrow">Девиз нашего шеф-бариста</p>
+      <h2 id="motto-title">Делай что должен,<br>и будь что будет.</h2>
+      <p class="motto-credit">Даша Карахан</p>
+      <p>За стойкой это значит внимательно делать своё дело: настроить помол, попробовать эспрессо и&nbsp;при&nbsp;необходимости поправить рецепт.</p>
+    </div>
+    <figure class="motto-photo"><img src="muka/coffee/dasha-latte.webp" alt="Даша Карахан рисует молоком на эспрессо" loading="lazy"></figure>
+  </div>
+</section>
+<section class="section pair" id="team" aria-labelledby="team-title">
+  <figure><img src="muka/coffee/dasha-portrait.webp" alt="Даша Карахан, шеф-бариста пекарни" loading="lazy"></figure>
+  <article><div class="eyebrow">Шеф-бариста</div><h2 id="team-title">Даша Карахан</h2>
+  <p>Даша настраивает эспрессо, проводит дегустации и обучает команду латте-арту.</p>
+  <details><summary>Обучение и чемпионаты</summary><p>В школе Новикова Даша прошла курс «Старший официант».</p><p>В GG Кофе училась различать вкусы и ароматы, а у Майи Михайловой осваивала рисунки молоком.</p><p>Участвовала в Insane Latte Art, Ninja Latte Art и LAB 81.</p></details>
+  <button class="button" id="zoom-latte" type="button" aria-haspopup="dialog">Рассмотреть латте-арт</button></article>
+</section>
+<section class="section roasters" id="roasters" aria-labelledby="roasters-title"><div class="roasters-inner">
+  <div class="roasters-story"><div class="eyebrow">Обжарщикам</div><h2 id="roasters-title">Кофе на дегустацию</h2>
+  <p>Расскажите о себе и о зерне, которое хотите предложить.</p>
+  <figure><img src="muka/coffee/dasha-tasting.webp" alt="Даша Карахан на дегустации кофе" loading="lazy"></figure></div>
+  <form class="proposal" id="coffee-proposal" aria-labelledby="roasters-title">
+    <label>Имя и компания<input name="sender" autocomplete="name" required></label>
+    <label>Телефон или email<input name="contact" required></label>
+    <label>Что предлагаете<textarea name="offer" rows="4" placeholder="Лот, происхождение, вкусовой профиль, как получить образец" required></textarea></label>
+    <p class="proposal-note">Заявка скачивается текстовым файлом.</p>
+    <button class="button button-light" type="submit">Предложить зерна</button>
+    <p class="proposal-status" id="proposal-status" role="status"></p>
+  </form>
+</div></section>
+
+<dialog id="latte-dialog" aria-label="Даша Карахан делает латте-арт"><form method="dialog"><button aria-label="Закрыть фото">×</button></form><img src="muka/coffee/dasha-latte.webp" alt="Даша Карахан вливает молоко в чашку" loading="lazy"></dialog>
+</section><section class="block season" id="stollen" data-area="stollen">
     <div class="wrap">
       <a class="back" href="#catalog">← Вернуться в каталог</a>
       <div class="sugar-stage"><div class="eyebrow">Новый год · сезонный предзаказ</div><h2>Штоллен</h2></div><p class="sugar-intro">Выберите вкус, вес и дату выдачи. Состав и варианты можно посмотреть в карточке ниже.</p>

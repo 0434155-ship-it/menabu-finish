@@ -1,0 +1,64 @@
+#specialty[hidden]{display:none} #specialty{display:block;padding:0;max-width:none}
+#specialty *{box-sizing:border-box}#specialty{scroll-behavior:smooth}#specialty{margin:0;background:#161513;color:#f5eee3;font-family:Montserrat,Arial,sans-serif}#specialty a{color:inherit;text-decoration:none}#specialty header{padding:23px 6%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff20;gap:20px}#specialty .logo{font-weight:800;line-height:1.05;font-size:21px;letter-spacing:-1px}#specialty nav{display:flex;gap:25px;font-size:12px}#specialty nav a:last-child{color:#d8a77e}#specialty .hero{min-height:650px;display:flex;align-items:center;padding:8% 7%;position:relative;isolation:isolate;background:#211a15}#specialty .hero:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#161310 8%,#161310e8 28%,#16131030 75%),url('muka/coffee/roasted-beans.webp') center right/cover}#specialty .hero>div{max-width:740px}#specialty .eyebrow{font-size:11px;letter-spacing:.25em;text-transform:uppercase;color:#d7a77d;font-weight:600}#specialty h1{font-size:clamp(46px,7vw,98px);line-height:.99;letter-spacing:-.065em;margin:26px 0}#specialty p{line-height:1.8;color:#c7bdb0;font-size:15px;max-width:640px}#specialty .button{display:inline-block;border:1px solid #c99d77;padding:15px 24px;margin-top:20px;font-size:12px;letter-spacing:.06em}#specialty .section{padding:90px 7%;max-width:1500px;margin:auto}#specialty h2{font-size:clamp(32px,5vw,62px);line-height:1.08;letter-spacing:-.045em;margin:18px 0 35px}#specialty .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#ffffff25;border:1px solid #ffffff25}#specialty .card{background:#1b1916;padding:35px;min-height:280px}#specialty .index{color:#d7a77d;font-size:12px;letter-spacing:.15em}#specialty .card h3{font-size:26px;line-height:1.15;letter-spacing:-.04em;margin:40px 0 15px}#specialty .feature{display:grid;grid-template-columns:1fr 1fr;min-height:480px;background:#211c17}#specialty .photo{min-height:350px;background:#3a2921 url('muka/coffee/filter.webp') center/cover}#specialty .feature article{padding:12%;align-self:center}#specialty .score{color:#d7a77d;font-weight:600;font-size:clamp(82px,14vw,180px);letter-spacing:-.09em;line-height:1}#specialty .quote{text-align:center;padding:95px 7%;border-bottom:1px solid #ffffff20}#specialty .quote h2{max-width:900px;margin:20px auto}#specialty .quote p{margin:20px auto}#specialty .pair{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center}#specialty .pair img{width:100%;height:420px;object-fit:cover;background:#30231a}#specialty .pair p{max-width:450px}#specialty footer{padding:35px 7%;display:flex;justify-content:space-between;gap:15px;color:#b9aa99;font-size:12px;border-top:1px solid #ffffff20}@media(max-width:750px){#specialty header{padding:20px 6%}#specialty nav a:not(:last-child){display:none}#specialty .hero{min-height:620px;align-items:flex-end;padding-bottom:65px}#specialty .hero:before{background:linear-gradient(0deg,#161310 8%,#161310bb 45%,#16131010 100%),url('muka/coffee/roasted-beans.webp') center/cover}#specialty .grid,#specialty .feature,#specialty .pair{grid-template-columns:1fr}#specialty .section{padding:60px 6%}#specialty .card{min-height:0;padding:28px}#specialty .card h3{margin-top:22px}#specialty .photo{min-height:290px}#specialty .pair{gap:30px}#specialty .pair img{height:280px}#specialty .quote{padding:65px 6%}}
+#specialty [hidden]{display:none!important}
+#specialty :focus-visible{outline:2px solid #e6b289;outline-offset:4px}
+#specialty .skip{position:absolute;top:8px;left:8px;z-index:2;padding:8px 12px;background:#f5eee3;color:#161513;transform:translateY(-150%)}
+#specialty .skip:focus{transform:none}
+#specialty p{font-size:1rem}
+#specialty nav{flex-wrap:wrap;font-size:.875rem;gap:clamp(10px,2.1vw,25px)}
+#specialty .eyebrow,#specialty .index{font-size:.875rem;letter-spacing:.13em}
+#specialty .hero>div{max-width:750px}
+#specialty .hero h1{max-width:12ch}
+#specialty .hero p{max-width:43ch}
+#specialty .card{min-height:0;display:grid;align-content:start}
+#specialty .card h3{margin:18px 0 0}
+#specialty .card-art{aspect-ratio:4/3;width:100%;margin-top:22px;background:url('muka/coffee/tasting-notes.webp') left center / 300% auto no-repeat}
+#specialty .card-art.chocolate{background-position:50% center}
+#specialty .card-art.lemon{background-position:100% center}
+#specialty .feature{max-width:1500px;margin:auto}
+#specialty .feature .photo{min-height:440px;background-position:center 55%}
+#specialty .feature article{padding:clamp(30px,8vw,95px)}
+#specialty .feature h2{margin-bottom:20px}
+#specialty .quote h2{font-size:clamp(2rem,4.7vw,4.2rem)}
+#specialty .pair figure{margin:0}
+#specialty .pair img{height:clamp(340px,45vw,540px);object-position:center 34%}
+#specialty .pair details{max-width:48ch;border-top:1px solid #ffffff2f;margin-top:22px;padding-top:12px}
+#specialty .pair summary{cursor:pointer;font-weight:650}
+#specialty .pair details p{margin-block:10px}
+#specialty button,#specialty input,#specialty textarea{font:inherit}
+#specialty .button{background:transparent;color:#f5eee3;cursor:pointer;font-size:.875rem}
+#specialty .button:hover{background:#d7a77d;color:#211a15}
+#specialty .roasters{max-width:none;border-block:1px solid #ffffff20;background:#211c17}
+#specialty .roasters-inner{max-width:1290px;margin:auto;display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);align-items:start;gap:clamp(24px,6vw,80px)}
+#specialty .roasters-story figure{margin:24px 0 0}
+#specialty .roasters-story img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+#specialty .proposal{border:1px solid #b98c6759;padding:clamp(19px,4vw,47px);display:grid;gap:15px;background:#1b1916}
+#specialty .proposal label{display:grid;gap:6px;font-size:.875rem;font-weight:650}
+#specialty .proposal input,#specialty .proposal textarea{width:100%;border:1px solid #bc9c805e;border-radius:0;background:#28231e;color:#f5eee3;padding:11px 12px}
+#specialty .proposal textarea{resize:vertical;min-height:110px}
+#specialty .proposal .button{justify-self:start;margin:0}
+#specialty .proposal-note,#specialty .proposal-status{font-size:.875rem;margin:0}
+#specialty .proposal-status:empty{display:none}
+#specialty dialog{max-width:min(90vw,760px);max-height:92svh;padding:0;border:1px solid #755246;background:#1d1411;color:#f5eee3}
+#specialty dialog::backdrop{background:#140d0cd9}
+#specialty dialog img{display:block;width:100%;max-height:84svh;object-fit:contain}
+#specialty dialog form{position:absolute;right:9px;top:9px}
+#specialty dialog button{width:44px;height:44px;border:1px solid #f5eee3;background:#1d1411;color:#f5eee3;font-size:1.4rem;cursor:pointer}
+@media(max-width:750px){#specialty header{align-items:flex-start}#specialty nav a:not(:last-child){display:inline}#specialty nav{justify-content:flex-end}#specialty .hero{min-height:500px}#specialty .hero h1{font-size:clamp(2.85rem,10vw,5rem)}#specialty .roasters-inner{grid-template-columns:1fr}#specialty .feature .photo{min-height:310px}#specialty .card-art{max-height:320px}}
+@media(prefers-reduced-motion:reduce){#specialty{scroll-behavior:auto}}
+
+#specialty .quote.motto{max-width:none;padding:0;text-align:left;background:#f0dfc9;color:#2a1c16;border:0}
+#specialty .motto-layout{display:grid;grid-template-columns:minmax(0,1.26fr) minmax(0,.74fr);max-width:1500px;margin:auto}
+#specialty .motto-copy{position:relative;isolation:isolate;overflow:hidden;padding:clamp(34px,6.6vw,102px) clamp(22px,6.8vw,104px);align-self:center}
+#specialty .motto-mark{position:absolute;z-index:-1;top:clamp(-76px,-5vw,-27px);left:.02em;color:#dec2a6;font:400 clamp(210px,35vw,470px)/1 Georgia,serif;pointer-events:none}
+#specialty .motto-copy .eyebrow{margin:0;color:#7a422d}
+#specialty .quote.motto h2{margin:17px 0 20px;font-size:clamp(2.2rem,4.7vw,5.1rem);letter-spacing:-.06em;line-height:1.04}
+#specialty .quote.motto p{max-width:45ch;margin:0;color:#51372b}
+#specialty .quote.motto .motto-credit{padding-top:13px;border-top:1px solid #aa775b;margin-bottom:9px;color:#312119;font-weight:700}
+#specialty .motto-photo{margin:0;position:relative;min-height:440px;background:#30231a}
+#specialty .motto-photo img{width:100%;height:100%;display:block;position:absolute;inset:0;object-fit:cover;object-position:49% 49%}
+@media(max-width:750px){
+  #specialty .motto-layout{grid-template-columns:1fr}
+  #specialty .motto-photo{min-height:0;aspect-ratio:4/3}
+  #specialty .motto-photo img{object-position:center 55%}
+}
