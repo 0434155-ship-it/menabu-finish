@@ -497,6 +497,6 @@ window.CATALOG_VIEWS = {
   ],
   "set-eclairs": [["img/2093_1.jpg"]],
   "set-spheres": [["muka/catalog/sphere-gift-dark.jpg"]],
-  "set-shell-desserts": [["muka/catalog/shell-desserts-gift.jpg"]],
+  "set-shell-desserts": [["muka/catalog/shell-desserts-ribbon.jpg"]],
   "set-basket": [["muka/catalog/gift-basket-dark.jpg"]]
 };
