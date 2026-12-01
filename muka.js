@@ -3,7 +3,7 @@
 const el=id=>document.getElementById(id);
 const names={craft:'Наше ремесло',catalog:'Каталог',food:'Еда',about:'Про нас',awards:'Награды пекарни',founder:'Слово основателя',journal:'Трактат пекарни',specialty:'Спешелти',contacts:'Контакты',wholesale:'Для своих',stollen:'Штоллен',panettone:'Панеттоне'};
 const areas=[...document.querySelectorAll('main > [data-area]')];
-const separateAreas=new Set(['wholesale',...Object.keys(SEASONAL)]);
+const separateAreas=new Set(['wholesale','specialty',...Object.keys(SEASONAL)]);
 function menu(open){
  el('menuToggle').setAttribute('aria-expanded',String(open));
  el('menuToggle').setAttribute('aria-label',open?'Закрыть меню':'Открыть меню');el('mobileNav').hidden=!open;
