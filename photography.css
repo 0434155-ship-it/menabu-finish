@@ -556,14 +556,17 @@
 
 #wholesale .trade-content {
   padding-block: clamp(20px, 2.4vw, 36px) 0;
-  --section-gap: clamp(22px, 2.5vw, 38px);
+}
+#wholesale .trade-range + .trade-why {
+  margin-top: 0;
+  padding-top: clamp(20px, 2.5vw, 36px);
 }
 #wholesale .trade-content #tradeWhyTitle { color: var(--wine); }
 #wholesale .trade-why::after,
 #wholesale .trade-oven-photo::after { content: none; }
 #wholesale .trade-oven-photo img {
   object-fit: cover;
-  object-position: center 63%;
+  object-position: center;
 }
 #wholesale .trade-scene img {
   width: 100%;
