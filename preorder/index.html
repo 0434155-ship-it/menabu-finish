@@ -12,6 +12,14 @@
   <link rel="stylesheet" href="../bakery.css?v=partner-editorial">
   <link rel="stylesheet" href="../photography.css?v=founder-copy-1">
   <link rel="stylesheet" href="preorder.css?v=holiday-original-photo-1">
+  <style>
+    .hp-page [data-panettone-weight][hidden], .hp-page [data-panettone-fixed][hidden] { display:none; }
+    @container (min-width:540px) {
+      .hp-page .hp-product-form .hp-fields.hp-panettone-fields:has([data-panettone-weight]:not([hidden])) {
+        grid-template-columns:minmax(0,.68fr) minmax(0,.72fr) minmax(0,1.2fr);
+      }
+    }
+  </style>
 </head>
 <body class="hp-document">
 <header class="top"><a class="skip" href="#hp-title">К содержанию</a><div class="shell navshell"><a class="brandmark" href="../#top" aria-label="Между Нами Булочками — на главную"><img src="../muka/brand.svg" width="397" height="190" alt="Между Нами Булочками — кафе и пекарня"></a><nav class="main" aria-label="Основное меню"><a href="../#catalog">Каталог</a><a href="../#about">Про нас</a><a href="../#food">Еда</a><a href="../#specialty" class="specialty-link">Спешелти</a><a href="../#wholesale">Для своих</a><a href="../#contacts">Контакты</a></nav><div class="navtools"><button class="basket" id="cartBtn" type="button" aria-label="Открыть корзину"><svg viewbox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.35" aria-hidden="true"><path d="M4.5 7.5h15l1 13h-17z"></path><path d="M8.5 9V6a3.5 3.5 0 0 1 7 0v3"></path></svg><span class="cartword">Корзина</span> <span class="n" id="cartN">0</span></button><button class="menu-toggle" id="menuToggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobileNav"><i></i><i></i></button></div></div><a class="winter hp-season-banner" href="#hp-collection"><div class="shell order-inner"><span class="season-star" aria-hidden="true"><svg viewBox="0 0 40 40" width="28" height="28" focusable="false"><path class="star-diagonals" d="m9.4 9.4 10.6 7.4 10.6-7.4L23.2 20l7.4 10.6L20 23.2 9.4 30.6 16.8 20z"/><path class="star-main" d="M20 1.1c.9 12.9 3 16.5 15.6 18.9C23 21.6 21 25.8 20 38.9 18.8 26 17 21.8 4.4 20 17 17.8 18.9 14 20 1.1Z"/><circle class="star-core" cx="20" cy="20" r="2.1"/></svg></span><span class="hp-season-copy"><span class="season-title">Штоллены | Панеттоне | Фруткейк</span></span></div></a><nav id="mobileNav" class="mobile-list" aria-label="Меню на телефоне" hidden><a href="../#catalog">Каталог</a><a href="../#about">Про нас</a><a href="../#food">Еда</a><a href="../#specialty" class="specialty-link">Спешелти</a><a href="../#wholesale">Для своих</a><a href="../#contacts">Контакты</a></nav></header>
@@ -102,16 +110,22 @@
             <form class="hp-product-form">
 
             <h3 class="hp-category-title">Панеттоне</h3>
-            <label class="hp-flavor-label">Вариант
+            <label class="hp-flavor-label">Вкус
               <select data-flavor aria-describedby="hp-description-panettones">
-                <option value="panettone" data-base="1250" data-weight="330 г" data-description="Воздушный, нежный мякиш на итальянской закваске Lievito Madre. Белый, молочный и карамельный шоколад дают сливочные и тёплые карамельные ноты, а апельсиновые цукаты добавляют яркий цитрусовый акцент.">Малый · Три шоколада, цукаты</option>
-                <option value="panettone-large" data-item="panettone" data-base="3200" data-weight="800 г" data-description="Воздушный, нежный мякиш на итальянской закваске Lievito Madre. Белый, молочный и карамельный шоколад дают сливочные и тёплые карамельные ноты, а апельсиновые цукаты добавляют яркий цитрусовый акцент.">Большой · Три шоколада, цукаты</option>
-                <option value="panettone-blueberry" data-base="1600" data-weight="330 г" data-description="В нежном, сливочном мякише на закваске Lievito Madre раскрывается сочная черника. Свити добавляет свежую цитрусовую ноту, которая подчёркивает вкус ягод.">Малый · Черника-свити</option>
+                <option value="panettone" data-base="1250" data-weight="330 г" data-large="3200" data-large-weight="800 г" data-description="Воздушный, нежный мякиш на итальянской закваске Lievito Madre. Белый, молочный и карамельный шоколад дают сливочные и тёплые карамельные ноты, а апельсиновые цукаты добавляют яркий цитрусовый акцент.">Три шоколада, цукаты</option>
+
+                <option value="panettone-blueberry" data-base="1600" data-weight="330 г" data-description="В нежном, сливочном мякише на закваске Lievito Madre раскрывается сочная черника. Свити добавляет свежую цитрусовую ноту, которая подчёркивает вкус ягод.">Черника-свити</option>
               </select>
             </label>
             <p class="hp-flavor-description" id="hp-description-panettones" data-description>Воздушный, нежный мякиш на итальянской закваске Lievito Madre. Белый, молочный и карамельный шоколад дают сливочные и тёплые карамельные ноты, а апельсиновые цукаты добавляют яркий цитрусовый акцент.</p>
-            <p class="hp-product-weight">Вес <span data-weight-label>330 г</span></p>
-              <div class="hp-fields">
+            <p class="hp-product-weight" data-panettone-fixed hidden>Вес 330 г</p>
+              <div class="hp-fields hp-panettone-fields">
+                <label class="hp-field" data-panettone-weight>Вес
+                  <select name="weight">
+                    <option value="base">330 г</option>
+                    <option value="large">800 г</option>
+                  </select>
+                </label>
                 <div class="hp-field">
                   <label for="hp-panettone-quantity">Количество</label>
                   <div class="hp-qty">
@@ -213,6 +227,6 @@
 </aside>
 <script src="../retail-catalog.js?v=catalog-canele-1" defer></script>
 <script src="../classic.js?v=holiday-cart-1" defer></script>
-<script src="preorder.js?v=confirmed-preorder-prices" defer></script>
+<script src="preorder.js?v=panettone-weight-1" defer></script>
 </body>
 </html>

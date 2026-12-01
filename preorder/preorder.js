@@ -51,15 +51,15 @@
   function product(group) {
     const form = group.querySelector('form');
     const option = form.querySelector('[data-flavor]')?.selectedOptions[0];
-    const weight = form.querySelector('.hp-sizes input:checked');
+    const offer = (option || form).dataset;
+    const weight = option?.dataset.large ? form.elements.weight?.value : undefined;
     return {
-      id: option?.dataset.item || option?.value || form.dataset.item,
+      id: option?.value || form.dataset.item,
       name: group.dataset.category === 'panettones' ? 'Панеттоне — ' + option.textContent.trim()
         : option?.textContent.trim() || group.querySelector('h3').textContent,
-      size: weight?.nextElementSibling.textContent || (option || form).dataset.weight || '1 шт.',
-      price: Number((option || form).dataset[weight?.value || 'base']),
-      description: option?.dataset.description,
-      displayWeight: option?.dataset.weight
+      size: (weight === 'large' ? offer.largeWeight : offer.weight) || '1 шт.',
+      price: Number(offer[weight || 'base']),
+      description: option?.dataset.description
     };
   }
 
@@ -80,8 +80,13 @@
     const item = product(group);
     const description = group.querySelector('p[data-description]');
     if (description) description.textContent = item.description;
-    const weightLabel = group.querySelector('[data-weight-label]');
-    if (weightLabel) weightLabel.textContent = item.displayWeight || 'уточняется';
+    const weightField = group.querySelector('[data-panettone-weight]');
+    if (weightField) {
+      const hasChoice = item.id === 'panettone';
+      weightField.hidden = !hasChoice;
+      weightField.querySelector('select').disabled = !hasChoice;
+      group.querySelector('[data-panettone-fixed]').hidden = hasChoice;
+    }
     group.querySelector('[data-variant-price]').textContent = rubles.format(item.price) + ' ₽';
     showPhoto(group);
   }
@@ -112,7 +117,7 @@
     });
     quantity.addEventListener('input', updateQuantity);
     form.addEventListener('change', event => {
-      if (event.target.matches('[data-flavor], .hp-sizes input')) updateProduct(group);
+      if (event.target.matches('[data-flavor], [name=weight]')) updateProduct(group);
     });
     form.addEventListener('submit', event => {
       event.preventDefault();
