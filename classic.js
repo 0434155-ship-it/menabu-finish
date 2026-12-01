@@ -138,10 +138,9 @@ function card(p){
   const hint = detail ? `<button type="button" class="photo-hint" data-photo="${p.id}" data-photo-index="1" aria-haspopup="dialog">${esc(viewLabel(media[1], 1))}</button>` : '';
   const ph = primary ? `<button type="button" class="ph has-img catalog-photo" data-photo="${p.id}" data-photo-index="0" aria-haspopup="dialog" aria-label="Увеличить фото — ${esc(p.n)}">${tag}${cardImage(primary, p.n)}</button>` : `<div class="ph">${tag}<svg aria-hidden="true"><use href="#${icon}"/></svg></div>`;
   const ingredients = vr.ingredients || p.ingredients;
-  const video = p.video ? `<details class="product-ingredients product-video"><summary>Смотреть видео</summary><video controls playsinline preload="none" aria-label="${esc(p.n)} — видео"><source src="${mnbMedia(p.video)}" type="video/mp4"></video></details>` : '';
   const composition = `<details class="product-ingredients"><summary>${p.c==='sets'?'Наполнение':'Состав'}</summary><p>${esc(ingredients)}</p></details>`;
   return `<article class="card${p.c==='sets'?' set-card':''}" data-card="${p.id}"><div class="catalog-media">${ph}${hint}</div>
-  <h3>${esc(p.n)}</h3><p class="desc">${esc(p.d)}</p>${composition}${video}${p.min?`<p class="note-min">Заказ от ${p.min} шт.</p>`:''}${vars}
+  <h3>${esc(p.n)}</h3><p class="desc">${esc(p.d)}</p>${composition}${p.min?`<p class="note-min">Заказ от ${p.min} шт.</p>`:''}${vars}
   <div class="buy"><span class="price">${priceLabel}${unit}</span>${priced ? ctl : inquiry}</div></article>`;
 }
 let visibleProducts=8,shownCat='';
