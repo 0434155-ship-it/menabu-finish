@@ -5,7 +5,7 @@
 #catalog :is([data-card="set-shell-desserts"], [data-card="set-spheres"]) .catalog-media img { object-fit:contain; }
 #catalog #grid [data-card="set-basket"] .ph.catalog-photo img { --photo-fit:cover; --photo-focus:center; }
 </style><link rel="stylesheet" href="specialty.css?v=publication-1">
-<script src="specialty.js?v=publication-1" defer></script>
+<script src="specialty.js?v=telegram-proposals-1" defer></script>
 </head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
     <filter id="greek-salad-light" color-interpolation-filters="sRGB">
@@ -169,11 +169,12 @@
   <div class="roasters-story"><div class="eyebrow">Обжарщикам</div><h2 id="roasters-title">Кофе на дегустацию</h2>
   <p>Расскажите о себе и о зерне, которое хотите предложить.</p>
   <figure><img src="muka/coffee/dasha-tasting.webp" alt="Даша Карахан на дегустации кофе" loading="lazy"></figure></div>
-  <form class="proposal" id="coffee-proposal" aria-labelledby="roasters-title">
-    <label>Имя и компания<input name="sender" autocomplete="name" required></label>
-    <label>Телефон или email<input name="contact" required></label>
-    <label>Что предлагаете<textarea name="offer" rows="4" placeholder="Лот, происхождение, вкусовой профиль, как получить образец" required></textarea></label>
-    <p class="proposal-note">Заявка скачивается текстовым файлом.</p>
+  <form class="proposal" id="coffee-proposal" aria-labelledby="roasters-title" method="post" action="https://script.google.com/macros/s/AKfycby39Iuc-EXHx3I75_UrqM0tP7tmzllwY1s6k_3hTN0Sm0s0-HN5ydyxPlzRaZdmymD-/exec">
+    <input type="hidden" name="applicationType" value="roaster"><div hidden><label>Сайт<input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
+    <label>Имя и компания<input name="sender" maxlength="160" autocomplete="name" required></label>
+    <label>Телефон или email<input name="contact" maxlength="160" required></label>
+    <label>Что предлагаете<textarea name="offer" maxlength="2300" rows="4" placeholder="Лот, происхождение, вкусовой профиль, как получить образец" required></textarea></label>
+    <p class="proposal-note">Контакты и предложение получит команда пекарни в Telegram.</p>
     <button class="button button-light" type="submit">Предложить зерна</button>
     <p class="proposal-status" id="proposal-status" role="status"></p>
   </form>
@@ -234,13 +235,14 @@
     </div>
     <div class="shell trade-order">
 <div class="opt"><div><p class="eyebrow">Начало поставок</p><h3>Обсудить первую партию</h3><p>Укажите формат заведения, адрес и примерный расход. Менеджер предложит позиции и фасовки, уточнит дни доставки, стоимость и документы.</p><p>Заказ передают до 13:00 по Москве, минимум за 48 часов до поставки. Например, для пятницы к 10:00 заказ нужен до среды к 10:00.</p></div><div id="optWrap">
-          <form id="optForm" novalidate>
+          <form id="optForm" method="post" action="https://script.google.com/macros/s/AKfycby39Iuc-EXHx3I75_UrqM0tP7tmzllwY1s6k_3hTN0Sm0s0-HN5ydyxPlzRaZdmymD-/exec">
+            <input type="hidden" name="applicationType" value="wholesale"><input type="hidden" name="products" id="o-products"><div hidden><label>Сайт<input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
             <div class="fgrid">
-              <div class="f"><label class="l" for="o-company">Компания</label><input id="o-company" type="text" autocomplete="organization" required placeholder="Кофейня «Утро»"></div>
+              <div class="f"><label class="l" for="o-company">Компания</label><input id="o-company" name="company" maxlength="160" type="text" autocomplete="organization" required placeholder="Кофейня «Утро»"></div>
               <div class="f"><label class="l" for="o-type">Формат</label>
-                <select id="o-type"><option>Кофейня</option><option>Ресторан или кафе</option><option>Магазин</option><option>Отель</option><option>Офис или кейтеринг</option><option>Другое</option></select></div>
-              <div class="f"><label class="l" for="o-name">Контактное лицо</label><input id="o-name" type="text" autocomplete="name" required></div>
-              <div class="f"><label class="l" for="o-phone">Телефон</label><input id="o-phone" type="tel" autocomplete="tel" required placeholder="+7"></div>
+                <select id="o-type" name="businessType"><option>Кофейня</option><option>Ресторан или кафе</option><option>Магазин</option><option>Отель</option><option>Офис или кейтеринг</option><option>Другое</option></select></div>
+              <div class="f"><label class="l" for="o-name">Контактное лицо</label><input id="o-name" name="name" maxlength="160" type="text" autocomplete="name" required></div>
+              <div class="f"><label class="l" for="o-phone">Телефон</label><input id="o-phone" name="phone" maxlength="80" type="tel" autocomplete="tel" required placeholder="+7"></div>
               <div class="f full"><span class="l" style="font:500 12px var(--sans);text-transform:uppercase;letter-spacing:.1em;opacity:.75">Что интересует</span>
                 <div class="checks">
                   <label><input type="checkbox" id="o-c1" checked> Хлеб</label>
@@ -250,13 +252,12 @@
                   <label><input type="checkbox" id="o-c5"> Торты целиком</label>
                   <label><input type="checkbox" id="o-c6"> Штоллены к Новому году</label>
                 </div></div>
-              <div class="f"><label class="l" for="o-vol">Объём в день, примерно</label><input id="o-vol" type="text" placeholder="30 круассанов, 10 хлебов"></div>
-              <div class="f"><label class="l" for="o-city">Адрес доставки</label><input id="o-city" type="text" placeholder="Мытищи, Королёв, Москва…"></div>
-              <div class="f full"><label class="l" for="o-msg">Комментарий</label><textarea id="o-msg" rows="2"></textarea></div>
-              <div class="full"><label class="consent"><input type="checkbox" id="o-ok"><span>Согласен передать данные менеджеру через Telegram. <a href="#policy" data-policy>Как используются данные</a></span></label></div>
+              <div class="f"><label class="l" for="o-vol">Объём в день, примерно</label><input id="o-vol" name="volume" maxlength="240" type="text" placeholder="30 круассанов, 10 хлебов"></div>
+              <div class="f"><label class="l" for="o-city">Адрес доставки</label><input id="o-city" name="address" maxlength="240" type="text" placeholder="Мытищи, Королёв, Москва…"></div>
+              <div class="f full"><label class="l" for="o-msg">Комментарий</label><textarea id="o-msg" name="comment" maxlength="1800" rows="2"></textarea></div>
+              <div class="full"><label class="consent"><input type="checkbox" id="o-ok" required><span>Согласен передать данные команде пекарни через Telegram. <a href="#policy" data-policy>Как используются данные</a></span></label></div>
               <p class="err full" id="optErr" hidden>Заполните компанию, имя и телефон, чтобы менеджер мог с вами связаться.</p>
-              <div class="full"><button class="btn solid" type="submit">Открыть заявку в Telegram</button></div>
-              <div class="full" id="optHandoff" hidden><p role="status">Нажмите «Отправить» в чате с менеджером, чтобы заявка дошла.</p><a id="optTelegram" target="_blank" rel="noopener">Открыть чат повторно ↗</a></div>
+              <div class="full"><button class="btn solid" type="submit">Отправить заявку</button></div>
             </div>
           </form>
         </div>
@@ -284,7 +285,7 @@
     <button type="button" id="closeCatalogViewer" aria-label="Закрыть фотографию"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
     <span class="visually-hidden" id="viewStatus" role="status"></span>
   </div>
-</dialog><dialog id="menuDialog" aria-label="Меню и фотографии блюд"><div class="menu-dialog-top"><button type="button" id="dialogPrev" aria-label="Предыдущая страница">←</button><span id="dialogCap" aria-live="polite"></span><button type="button" id="dialogNext" aria-label="Следующая страница">→</button><button type="button" id="dialogClose" aria-label="Закрыть">Закрыть ×</button></div><img id="dialogScan" alt=""></dialog><dialog id="policyDlg" class="policy" aria-label="О данных на сайте"><button id="polClose" type="button" class="x" aria-label="Закрыть">×</button><h2>О данных на сайте</h2><p>Выбранные товары сохраняются в корзине только в вашем браузере. Демонстрационное оформление не отправляет заказ в пекарню и не принимает оплату.</p><h3>Заявка для бизнеса</h3><p>Форма открывает Telegram с заполненным сообщением для менеджера. Заявка поступит после нажатия «Отправить» в чате.</p><p>Для заказа вы также можете позвонить в пекарню по номеру из раздела «Контакты».</p></dialog><div class="scrim" id="scrim" hidden></div>
+</dialog><dialog id="menuDialog" aria-label="Меню и фотографии блюд"><div class="menu-dialog-top"><button type="button" id="dialogPrev" aria-label="Предыдущая страница">←</button><span id="dialogCap" aria-live="polite"></span><button type="button" id="dialogNext" aria-label="Следующая страница">→</button><button type="button" id="dialogClose" aria-label="Закрыть">Закрыть ×</button></div><img id="dialogScan" alt=""></dialog><dialog id="policyDlg" class="policy" aria-label="О данных на сайте"><button id="polClose" type="button" class="x" aria-label="Закрыть">×</button><h2>О данных на сайте</h2><p>Выбранные товары сохраняются в корзине только в вашем браузере. Демонстрационное оформление не отправляет заказ в пекарню и не принимает оплату.</p><h3>Заявка для бизнеса</h3><p>Формы для обжарщиков и оптовых клиентов передают имя, контактные данные и текст заявки команде пекарни через Telegram.</p><p>Для заказа вы также можете позвонить в пекарню по номеру из раздела «Контакты».</p></dialog><div class="scrim" id="scrim" hidden></div>
 <aside class="drawer" id="drawer" hidden aria-label="Корзина">
   <div class="dhead"><h2 id="dTitle">Корзина</h2><button class="x" type="button" id="dClose" aria-label="Закрыть">×</button></div>
   <div class="dbody" id="dBody"></div>
@@ -292,5 +293,5 @@
 </aside>
 <div class="toast" id="toast" hidden></div>
 
-<script src="muka-data.js"></script><script src="dish-cards.js"></script><script src="pizza-menu.js"></script><script src="catalog-photos.js?v=shell-desserts-ribbon-1"></script><script src="retail-catalog.js?v=spheres-price-1490"></script><script src="photo-sources.js?v=olive-photo-1"></script><script src="classic.js?v=wholesale-matrix-1"></script>
+<script src="muka-data.js"></script><script src="dish-cards.js"></script><script src="pizza-menu.js"></script><script src="catalog-photos.js?v=shell-desserts-ribbon-1"></script><script src="retail-catalog.js?v=spheres-price-1490"></script><script src="photo-sources.js?v=olive-photo-1"></script><script src="classic.js?v=telegram-proposals-1"></script>
 <script src="muka.js?v=wholesale-matrix-1"></script><script src="season-caramel.js?v=sugar-pull"></script><script src="catalog-viewer.js?v=catalog-canele-1"></script><script src="publications.js" defer></script></body></html>

@@ -319,23 +319,20 @@ $('#drawer').addEventListener('click',e=>{
 });
 
 // ---------- опт ----------
-$('#optForm')?.addEventListener('submit',e=>{e.preventDefault();
-  const ok=['#o-company','#o-name','#o-phone'].every(s=>$(s).value.trim());
-  if(!ok){$('#optErr').textContent='Заполните компанию, имя и телефон, чтобы менеджер мог с вами связаться.';$('#optErr').hidden=false;return}
-  if(!$('#o-ok').checked){$('#o-ok').closest('.consent').classList.add('bad');$('#optErr').textContent='Подтвердите согласие на передачу данных через Telegram.';$('#optErr').hidden=false;return}
-  const fval=id=>document.getElementById(id).value.trim();
-  const opts=[...document.querySelectorAll('#optForm .checks input:checked')].map(x=>x.parentElement.textContent.trim()).join(', ');
-  const inquiry=['Здравствуйте! Интересует оптовый заказ.',fval('o-company')+' · '+fval('o-type'),[fval('o-name'),fval('o-phone')].filter(Boolean).join(' · '),opts,fval('o-vol'),fval('o-city'),fval('o-msg')].filter(Boolean).join('\n');
+$('#optForm')?.addEventListener('submit', event => {
+  const form = event.currentTarget;
+  const required = ['#o-company','#o-name','#o-phone'];
+  if (required.some(selector => !form.querySelector(selector).value.trim())) {
+    event.preventDefault();
+    $('#optErr').textContent = 'Заполните компанию, имя и телефон, чтобы менеджер мог с вами связаться.';
+    $('#optErr').hidden = false;
+    return;
+  }
   $('#optErr').hidden = true;
   $('#o-ok').closest('.consent').classList.remove('bad');
-  const link = $('#optTelegram');
-  link.href = 'https://t.me/vk_cosmo?text=' + encodeURIComponent(inquiry);
-  $('#optHandoff').hidden = false;
-  link.click();
+  $('#o-products').value = [...form.querySelectorAll('.checks input:checked')]
+    .map(input => input.parentElement.textContent.trim()).join(', ');
 });
-
-
-$('#optForm')?.addEventListener('input', () => { $('#optHandoff').hidden = true; });
 
 // ---------- сезонные вкладки: открываются и закрываются флагом open в SEASONAL ----------
 document.querySelectorAll('[data-season]').forEach(el=>{const it=SEASONAL[el.dataset.season];if(!it||!it.open)el.hidden=true});
