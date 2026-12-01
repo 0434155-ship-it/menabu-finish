@@ -496,6 +496,5 @@ window.CATALOG_VIEWS = {
     ]
   ],
   "set-eclairs": [["img/2093_1.jpg"]],
-  "set-spheres": [["muka/catalog/12-1.webp"]],
-  "set-cookies": [["muka/catalog/36-1.webp"]]
+  "set-spheres": [["muka/catalog/12-1.webp"]]
 };
