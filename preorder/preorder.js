@@ -53,10 +53,10 @@
     const option = form.querySelector('[data-flavor]')?.selectedOptions[0];
     const weight = form.querySelector('.hp-sizes input:checked');
     return {
-      id: option?.value || form.dataset.item,
+      id: option?.dataset.item || option?.value || form.dataset.item,
       name: group.dataset.category === 'panettones' ? 'Панеттоне — ' + option.textContent.trim()
         : option?.textContent.trim() || group.querySelector('h3').textContent,
-      size: weight?.nextElementSibling.textContent || option?.dataset.weight || '1 шт.',
+      size: weight?.nextElementSibling.textContent || (option || form).dataset.weight || '1 шт.',
       price: Number((option || form).dataset[weight?.value || 'base']),
       description: option?.dataset.description,
       displayWeight: option?.dataset.weight
