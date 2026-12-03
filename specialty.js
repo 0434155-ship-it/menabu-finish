@@ -2,7 +2,23 @@
 'use strict';
 const root = document.getElementById('specialty');
 if (!root) return;
-const lattePhotos = [...root.querySelectorAll('#latte-gallery .latte-tile')];
+const latteTrack = root.querySelector('#latte-track');
+const latteBack = root.querySelector('#latte-back');
+const latteForward = root.querySelector('#latte-forward');
+const lattePhotos = [...latteTrack.querySelectorAll('.latte-tile')];
+
+function scrollLatteTrack(direction) {
+  const step = lattePhotos[1].getBoundingClientRect().left - lattePhotos[0].getBoundingClientRect().left;
+  const maxScroll = latteTrack.scrollWidth - latteTrack.clientWidth;
+  let next = latteTrack.scrollLeft + step * direction;
+  if (direction > 0 && latteTrack.scrollLeft >= maxScroll - 2) next = 0;
+  if (direction < 0 && latteTrack.scrollLeft <= 2) next = maxScroll;
+  latteTrack.scrollTo({ left: next, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+}
+
+latteBack.addEventListener('click', () => scrollLatteTrack(-1));
+latteForward.addEventListener('click', () => scrollLatteTrack(1));
+
 const latteView = root.querySelector('#latte-view');
 const latteFull = root.querySelector('#latte-full');
 const latteCount = root.querySelector('#latte-count');
@@ -11,7 +27,7 @@ let currentPhoto = 0;
 function showLattePhoto(index) {
   currentPhoto = (index + lattePhotos.length) % lattePhotos.length;
   latteFull.src = lattePhotos[currentPhoto].dataset.full;
-  latteFull.alt = 'Латте-арт Даши Карахан, фото ' + (currentPhoto + 1);
+  latteFull.alt = lattePhotos[currentPhoto].getAttribute('aria-label').split(' — ')[0];
   latteCount.textContent = (currentPhoto + 1) + ' / ' + lattePhotos.length;
 }
 
