@@ -20,8 +20,9 @@ function pauseLatteFilm(paused) {
   latteTrack.classList.toggle('still', paused);
   latteTrack.classList.toggle('is-playing', !paused);
   lattePause.dataset.paused = String(paused);
-  lattePause.textContent = paused ? 'Продолжить' : 'Пауза';
-  lattePause.setAttribute('aria-label', paused ? 'Запустить ленту латте-арта' : 'Приостановить ленту латте-арта');
+  const label = paused ? 'Продолжить ленту латте-арта' : 'Приостановить ленту латте-арта';
+  lattePause.setAttribute('aria-label', label);
+  lattePause.title = label;
 }
 
 pauseLatteFilm(latteMotion.matches);
