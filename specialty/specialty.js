@@ -1,10 +1,5 @@
 'use strict';
-const zoom = document.querySelector('#zoom-latte');
-const latteDialog = document.querySelector('#latte-dialog');
-zoom.addEventListener('click', () => latteDialog.showModal());
-
-
-const lattePhotos = [...latteDialog.querySelectorAll('.latte-tile')];
+const lattePhotos = [...document.querySelectorAll('#latte-gallery .latte-tile')];
 const latteView = document.querySelector('#latte-view');
 const latteFull = document.querySelector('#latte-full');
 const latteCount = document.querySelector('#latte-count');
