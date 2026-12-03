@@ -234,3 +234,8 @@ html:has(#latte-view[open]) { overflow: hidden; }
   #latte-gallery .latte-film:hover .latte-track.is-playing,
   #latte-gallery .latte-film:focus-within .latte-track.is-playing { animation-play-state: paused !important; }
 }
+
+.motto-copy .motto-ending {
+  display: inline-block;
+  max-inline-size: 100%;
+}
