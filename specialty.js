@@ -2,11 +2,7 @@
 'use strict';
 const root = document.getElementById('specialty');
 if (!root) return;
-const zoom = root.querySelector('#zoom-latte');
-const latteDialog = root.querySelector('#latte-dialog');
-zoom.addEventListener('click', () => latteDialog.showModal());
-
-const lattePhotos = [...latteDialog.querySelectorAll('.latte-tile')];
+const lattePhotos = [...root.querySelectorAll('#latte-gallery .latte-tile')];
 const latteView = root.querySelector('#latte-view');
 const latteFull = root.querySelector('#latte-full');
 const latteCount = root.querySelector('#latte-count');

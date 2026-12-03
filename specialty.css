@@ -63,25 +63,13 @@
   #specialty .motto-photo img{object-position:center 55%}
 }
 
-html:has(#latte-dialog[open]) { overflow: hidden; }
-
-#specialty #latte-dialog {
-  width: min(94vw, 1040px);
-  max-width: none;
-  padding: clamp(12px, 3vw, 28px);
-}
+html:has(#latte-view[open]) { overflow: hidden; }
 
 .latte-toolbar {
   display: flex;
   align-items: center;
   gap: 12px;
   margin-bottom: 14px;
-}
-
-.latte-toolbar h2 {
-  flex: 1;
-  font-size: clamp(23px, 4vw, 38px);
-  margin: 0;
 }
 
 #specialty .latte-toolbar form { position: static; }
@@ -96,7 +84,7 @@ html:has(#latte-dialog[open]) { overflow: hidden; }
   margin: 0;
 }
 
-.latte-grid li:first-child { grid-column: span 2; grid-row: span 2; }
+.latte-grid li:first-child { grid-column: span 2; }
 
 #specialty .latte-grid .latte-tile {
   display: block;
@@ -141,6 +129,37 @@ html:has(#latte-dialog[open]) { overflow: hidden; }
 
 @media (max-width: 640px) {
   .latte-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: clamp(115px, 38vw, 200px); }
-  .latte-grid li:first-child { grid-row: span 1; }
-  .latte-grid li:first-child .latte-tile { min-height: 100%; }
 }
+
+#specialty #notes h2, #specialty #notes h3, #specialty .coffee-score h3 {
+  font-family: Montserrat, Arial, sans-serif;
+  font-weight: 750;
+}
+
+#specialty .coffee-score {
+  max-width: none;
+  background: #211c17;
+}
+
+#specialty .coffee-score .photo {
+  background: #30231a url('muka/coffee/specialty-score.webp') center / cover;
+}
+
+#specialty .latte-showcase { padding-top: 0; }
+
+#specialty .latte-credential { margin: 18px 0 0; }
+
+#specialty .latte-credential img {
+  display: block;
+  width: min(100%, 340px);
+  height: auto;
+  object-fit: contain;
+}
+
+#specialty .latte-credential figcaption {
+  margin-top: 8px;
+  color: #c7bdb0;
+  font-size: .875rem;
+}
+
+#specialty .latte-tile { cursor: zoom-in; }
