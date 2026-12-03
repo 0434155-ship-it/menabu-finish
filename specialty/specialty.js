@@ -1,20 +1,27 @@
 'use strict';
 const latteTrack = document.querySelector('#latte-track');
-const latteBack = document.querySelector('#latte-back');
-const latteForward = document.querySelector('#latte-forward');
+const lattePause = document.querySelector('#latte-pause');
 const lattePhotos = [...latteTrack.querySelectorAll('.latte-tile')];
+const latteMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
-function scrollLatteTrack(direction) {
-  const step = lattePhotos[1].getBoundingClientRect().left - lattePhotos[0].getBoundingClientRect().left;
-  const maxScroll = latteTrack.scrollWidth - latteTrack.clientWidth;
-  let next = latteTrack.scrollLeft + step * direction;
-  if (direction > 0 && latteTrack.scrollLeft >= maxScroll - 2) next = 0;
-  if (direction < 0 && latteTrack.scrollLeft <= 2) next = maxScroll;
-  latteTrack.scrollTo({ left: next, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+lattePhotos.forEach((photo, index) => {
+  const copy = photo.parentElement.cloneNode(true);
+  copy.setAttribute('aria-hidden', 'true');
+  copy.querySelector('button').tabIndex = -1;
+  copy.dataset.photoIndex = index;
+  latteTrack.append(copy);
+  photo.parentElement.dataset.photoIndex = index;
+});
+
+function pauseLatteFilm(paused) {
+  latteTrack.classList.toggle('still', paused);
+  lattePause.dataset.paused = String(paused);
+  lattePause.setAttribute('aria-label', paused ? 'Запустить ленту латте-арта' : 'Приостановить ленту латте-арта');
 }
 
-latteBack.addEventListener('click', () => scrollLatteTrack(-1));
-latteForward.addEventListener('click', () => scrollLatteTrack(1));
+pauseLatteFilm(latteMotion.matches);
+lattePause.addEventListener('click', () => pauseLatteFilm(lattePause.dataset.paused !== 'true'));
+latteMotion.addEventListener('change', event => pauseLatteFilm(event.matches));
 
 const latteView = document.querySelector('#latte-view');
 const latteFull = document.querySelector('#latte-full');
@@ -24,15 +31,15 @@ let currentPhoto = 0;
 function showLattePhoto(index) {
   currentPhoto = (index + lattePhotos.length) % lattePhotos.length;
   latteFull.src = lattePhotos[currentPhoto].dataset.full;
-  latteFull.alt = lattePhotos[currentPhoto].getAttribute('aria-label').split(' — ')[0];
+  latteFull.alt = lattePhotos[currentPhoto].getAttribute('aria-label');
   latteCount.textContent = (currentPhoto + 1) + ' / ' + lattePhotos.length;
 }
 
-lattePhotos.forEach((photo, index) => {
-  photo.addEventListener('click', () => {
-    showLattePhoto(index);
-    latteView.showModal();
-  });
+latteTrack.addEventListener('click', event => {
+  const tile = event.target.closest('.latte-tile');
+  if (!tile) return;
+  showLattePhoto(Number(tile.parentElement.dataset.photoIndex));
+  latteView.showModal();
 });
 
 document.querySelector('#latte-prev').addEventListener('click', () => showLattePhoto(currentPhoto - 1));
