@@ -207,6 +207,12 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
 .line{display:grid;grid-template-columns:1fr auto;gap:6px 14px;padding:14px 0;border-bottom:1px solid var(--line)}
 .line b{font:400 18px/1.2 var(--serif)}
 .line .meta{font-size:13px;color:var(--muted)}
+.line .pickup-line{margin-top:5px;color:var(--ink);font-weight:550}
+.pickup-schedule{text-align:start;color:var(--ink);padding-block:12px;border-block-start:1px solid var(--line)}
+.pickup-schedule h3{margin:0 0 8px;font:550 15px/1.35 var(--sans)}
+.pickup-schedule dl,.pickup-schedule dd{margin:0}
+.pickup-schedule dt{font-weight:550;font-size:13px;margin-top:8px}
+.pickup-schedule ul{margin:3px 0 0;padding-inline-start:1.15em;color:var(--muted);font-size:13px}
 .line .lp{font:400 18px var(--serif);text-align:right;font-variant-numeric:tabular-nums}
 .line .ctl{display:flex;gap:12px;align-items:center}
 .rm{border:0;background:none;color:var(--muted);text-decoration:underline;cursor:pointer;font-size:13px;padding:0}

@@ -141,7 +141,7 @@ header .mobile-list { top: 100%; }
 .photo-controls .motion-toggle:hover, .journal .motion-toggle:hover { background: #ffffff18; border-color: #f7e9d8; }
 .craft { background: var(--cream); border-block: 1px solid #d9d0c3; padding-block: clamp(38px,4.8vw,72px) clamp(12px,1.2vw,20px); }
 #catalog, .editorial, .contacts { background: var(--milk); }
-#craft-title {
+.craft > .shell > h2 {
   margin: 0 0 clamp(24px,3vw,39px); color: #302820;
   font: 400 clamp(32px,3.25vw,54px)/1.15 var(--story-type); letter-spacing: -.036em; text-wrap: balance;
 }

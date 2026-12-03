@@ -5,6 +5,7 @@ if (!cartOnly) document.documentElement.classList.add('js');
 const CATS=[
  {id:'bread',name:'Хлеб на закваске',icon:'i-loaf',img:'1759_1',kick:'холодная ферментация от 12 часов'},
  {id:'puff',name:'Слоёное и булочки',icon:'i-croissant',img:'1992_1',kick:'масло 82,5%, раскатка вручную'},
+ {id:'baking',name:'Выпечка',icon:'i-loaf',img:'1992_1',kick:'булочки, пирожки и бублики'},
  {id:'canele',name:'Канеле',icon:'i-canele',img:'1645_2',kick:'бордоская классика'},
  {id:'dessert',name:'Десерты',icon:'i-cake',img:'1727_1',kick:'обновляем витрину каждый сезон'},
  {id:'cakes',name:'Торты',icon:'i-cake',img:'1009_1',kick:'целиком или по частям'},
@@ -13,12 +14,37 @@ const CATS=[
  {id:'exclusive',name:'Исключительно для вас',icon:'i-loaf',img:'1992_1',kick:'готовим по предварительному заказу'},
 ].filter(category => RETAIL_PRODUCTS.some(product => product.c === category.id));
 const P = RETAIL_PRODUCTS;
+const HOLIDAY_PICKUP_START = '2026-12-25';
+const STOLLEN_PICKUP_END = '2026-12-31';
+const moscowDay = new Intl.DateTimeFormat('sv-SE', {timeZone:'Europe/Moscow'});
+const pickupDayLabel = new Intl.DateTimeFormat('ru-RU', {day:'numeric', month:'long', year:'numeric', timeZone:'UTC'});
+
+function moscowDate() {
+  return moscowDay.format(new Date());
+}
+
+function parsePickupDate(value) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return null;
+  const date = new Date(value + 'T00:00:00Z');
+  return !Number.isNaN(date.getTime()) && date.toISOString().slice(0, 10) === value ? date : null;
+}
+
+function holidayPickupAllowed(item, today) {
+  const date = item.pickupDate;
+  return !!parsePickupDate(date) && date >= HOLIDAY_PICKUP_START && date >= today
+    && (!item.id.startsWith('holiday-stollen') || date <= STOLLEN_PICKUP_END);
+}
+
+function pickupDateLabel(value) {
+  const date = parsePickupDate(value);
+  return date ? pickupDayLabel.format(date) : value;
+}
 
 // сезонная выпечка. Панеттоне, куличи и пасха — составы, вес и цены брони 2026 из Telegram. Штоллен — вкусы и цены ПРИМЕРНЫЕ, уточнить.
 // flavors: [id, название, описание, цена (надбавка, если есть sizes; иначе итоговая), фото, вес, группа]
 const SEASONAL={
- stollen:{n:'Штоллен',pn:'штоллен',holiday:'Новый год',open:true,deadline:'20 декабря',pickupLabel:'22–31 декабря',
-  pickup:['22.12','23.12','24.12','25.12','26.12','27.12','28.12','29.12','30.12','31.12'],
+ stollen:{n:'Штоллен',pn:'штоллен',holiday:'Новый год',open:true,deadline:'20 декабря',pickupLabel:'25–31 декабря',
+  pickup:['25.12','26.12','27.12','28.12','29.12','30.12','31.12'],
   icon:'i-stollen',img:'1049_1c',lead:'Классическая рождественская выпечка из плотного теста с изюмом, сушёными ягодами и цукатами. Печём по европейским рецептам и упаковываем в праздничные коробочки, так что это ещё и готовый подарок.',
   facts:[['700+','гостей за сезон'],['коробка','праздничная'],['рецепт','европейский']],
   flavors:[['classic','Классический','изюм, цукаты, ром, марципан',0,'1049_1c'],['almond','Миндальный','много миндаля и марципан',150,'1049_1c'],['poppy','Маковый','мак и лимонная цедра',100,'1049_1c'],['curd','Творожный','творог и курага',100,'1049_1c']],
@@ -145,21 +171,15 @@ function card(p){
   <h3>${esc(p.n)}</h3><p class="desc">${esc(p.d)}</p>${composition}${p.min?`<p class="note-min">Заказ от ${p.min} шт.</p>`:''}${vars}
   <div class="buy"><span class="price">${priceLabel}${unit}</span>${priced ? ctl : inquiry}</div></article>`;
 }
-let visibleProducts=8,shownCat='';
 function renderGrid(){
   if (cartOnly) return;
-  if(cat!==shownCat){visibleProducts=8;shownCat=cat}
-  const all=P.filter(p=>p.c===cat);
-  const more=document.getElementById('moreProducts');more.hidden=visibleProducts>=all.length;
-  more.textContent='Ещё из этой коллекции ('+Math.max(0,all.length-visibleProducts)+') ↓';
-  $('#grid').innerHTML=all.slice(0,visibleProducts).map(card).join('');
+  $('#grid').innerHTML=P.filter(p=>p.c===cat).map(card).join('');
 }
 function renderBan(swap){
   const c=CATS.find(x=>x.id===cat),b=$('#catban');
   $('#catbanImg').src=mnbMedia('img/'+c.img+'.jpg');$('#catbanN').textContent=c.kick;$('#catbanT').textContent=c.name;
   if(swap){b.classList.remove('swap');void b.offsetWidth;b.classList.add('swap')}
 }
-if (!cartOnly) document.getElementById('moreProducts').onclick=()=>{const prev=visibleProducts;visibleProducts+=8;renderGrid();const added=$('#grid').children[prev];if(added){added.setAttribute('tabindex','-1');added.focus({preventScroll:true});added.scrollIntoView({behavior:'instant',block:'nearest'})}};
 function selectCategory(id) {
   if (id === cat) return;
   cat = id;
@@ -242,16 +262,36 @@ function openCart(){if(cartOnly){cart=readCart();renderCount()}view='cart';rende
 function closeCart(){$('#drawer').hidden=true;$('#scrim').hidden=true;$('#cartBtn').focus()}
 $('#cartBtn').onclick=openCart;$('#dClose').onclick=closeCart;$('#scrim').onclick=closeCart;
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#drawer').hidden)closeCart()});
+function renderPickupSchedule(items) {
+  if (!items.length) return '';
+  const groups = new Map();
+  for (const item of items) {
+    const date = item.pickupDate || '';
+    if (!groups.has(date)) groups.set(date, []);
+    groups.get(date).push(item);
+  }
+  return `<section class="pickup-schedule" aria-label="Даты выдачи"><h3>Даты выдачи</h3><dl>${[...groups.entries()]
+    .sort(([a],[b]) => !a ? 1 : !b ? -1 : a.localeCompare(b))
+    .map(([date, group]) => `<dt>${date ? esc(pickupDateLabel(date)) : 'Дата уточняется'}</dt>
+      <dd><ul>${group.map(item => `<li>${esc(item.name)} · ${esc(item.vl)} × ${item.q}</li>`).join('')}</ul></dd>`).join('')}</dl></section>`;
+}
+function hasUnavailableHolidayPickup(today) {
+  return cart.some(item => item.pre === 'holiday' && !holidayPickupAllowed(item, today));
+}
 function renderDrawer(){
   const B=$('#dBody'),F=$('#dFoot');
+  const today=moscowDate();
   if(view==='cart'){
     $('#dTitle').textContent='Корзина';
-    if(!cart.length){B.innerHTML=`<div class="empty"><p>Корзина пока пустая.</p><a class="btn" href="${cartHome}#catalog" id="toCat">Перейти в каталог</a></div>`;F.innerHTML='';return}
-    B.innerHTML=cart.map((x,i)=>`<div class="line"><div><b>${esc(x.name)}${x.pre?'<span class="pill">предзаказ</span>':''}</b><div class="meta">${esc(x.vl)}${x.opt?' · '+esc(x.opt):''} · ${Number.isFinite(x.price) ? rub(x.price) : 'Цену уточнить'}</div></div>
+    if(!cart.length){B.innerHTML=`<div class="empty"><p>Корзина пока пустая.</p><a class="btn" href="${cartHome}catalog.html" id="toCat">Перейти в каталог</a></div>`;F.innerHTML='';return}
+    B.innerHTML=cart.map((x,i)=>`<div class="line"><div><b>${esc(x.name)}${x.pre?'<span class="pill">предзаказ</span>':''}</b><div class="meta">${esc(x.vl)}${x.opt&&x.pre!=='holiday'?' · '+esc(x.opt):''} · ${Number.isFinite(x.price) ? rub(x.price) : 'Цену уточнить'}</div>
+      ${x.pre==='holiday'?`<div class="meta pickup-line">Выдача: ${esc(pickupDateLabel(x.pickupDate))}</div>${holidayPickupAllowed(x,today)?'':'<p class="err">Эта дата выдачи недоступна.</p>'}`:''}</div>
       <div class="lp">${Number.isFinite(x.price) ? rub(x.price*x.q) : ''}</div>
       <div class="ctl"><span class="stepper"><button type="button" data-ld="${i}" aria-label="Меньше">−</button><span>${x.q}</span><button type="button" data-li="${i}" aria-label="Больше">+</button></span><button class="rm" type="button" data-lr="${i}">Убрать</button></div></div>`).join('');
     const amount = total();
-    F.innerHTML = amount === null
+    F.innerHTML = hasUnavailableHolidayPickup(today)
+      ? `<p class="hint">Уберите позиции с недоступной датой и добавьте их заново, выбрав день выдачи.</p><a class="btn" href="${cartHome}preorder/" id="cartPreorder">Выбрать дату выдачи</a>`
+      : amount === null
       ? `<p class="hint">В корзине есть позиции с ценой по запросу. Свяжитесь с пекарней или уберите эти позиции, чтобы продолжить оформление.</p><a class="btn" href="${cartHome}#contacts" id="cartContacts">Контакты пекарни</a>`
       : `<div class="sum"><span class="eyebrow">Итого</span><span class="price">${rub(amount)}</span></div><button class="btn solid" type="button" id="toCo">Оформить заказ</button>`;
   } else if(view==='co'){
@@ -259,7 +299,6 @@ function renderDrawer(){
     const preKinds=[...new Set(cart.map(x=>x.pre))].filter(k=>Object.hasOwn(SEASONAL,k));
     const pre=preKinds.length>0, exclusive=cart.some(x=>x.pre==='exclusive');
     const holidayItems=cart.filter(item=>item.pre==='holiday');
-    const today=new Date().toISOString().slice(0,10);
     B.innerHTML=`<div class="co"><p class="demo-note">Демонстрационное оформление. Заказ не отправляется, деньги не списываются.</p><form id="coForm" novalidate>
       <div class="f"><label class="l" for="c-name">Имя</label><input id="c-name" type="text" autocomplete="name" required></div>
       <div class="f"><label class="l" for="c-phone">Телефон</label><input id="c-phone" type="tel" autocomplete="tel" required placeholder="+7"></div>
@@ -269,8 +308,8 @@ function renderDrawer(){
         <label class="opt-r"><input type="radio" name="how" value="Доставка"><span>Доставка курьером<small>Стоимость рассчитает менеджер</small></span></label>
       </fieldset>
       <div class="f" id="addrF" hidden><label class="l" for="c-addr">Адрес доставки</label><input id="c-addr" type="text" autocomplete="street-address"></div>
-      ${preKinds.map(k=>`<div class="f"><label class="l" for="c-pre-${k}">Дата выдачи: ${SEASONAL[k].pn}</label><select id="c-pre-${k}" data-pre="${SEASONAL[k].holiday}">${SEASONAL[k].pickup.map(d=>`<option>${d}</option>`).join('')}</select></div>`).join('')}
-      ${holidayItems.map(item=>`<p class="hint">${esc(item.name)} · желаемая выдача ${esc(item.opt)}</p>`).join('')}
+      ${preKinds.map(k=>`<div class="f"><label class="l" for="c-pre-${k}">Дата выдачи: ${SEASONAL[k].pn}</label><select id="c-pre-${k}">${SEASONAL[k].pickup.map(d=>`<option>${d}</option>`).join('')}</select></div>`).join('')}
+      ${renderPickupSchedule(holidayItems)}
       ${exclusive?`<div class="f"><label class="l" for="c-exclusive">Желаемая дата предзаказа</label><input id="c-exclusive" type="date" min="${today}" value="${today}" required><small>Дату выдачи нужно согласовать с пекарней.</small></div>`:''}
       ${cart.some(x=>!x.pre)?`<div class="f"><label class="l" for="c-date">${pre||exclusive||holidayItems.length?'Дата для остальных позиций':'Дата'}</label><input id="c-date" type="date" min="${today}" value="${today}"></div>`:''}
       <div class="f"><label class="l" for="c-msg">Комментарий</label><textarea id="c-msg" rows="2" placeholder="Например, нарезать хлеб"></textarea></div>
@@ -285,32 +324,41 @@ function renderDrawer(){
       <div style="display:flex;gap:10px"><button class="btn" type="button" id="back">Назад</button><button class="btn solid" type="button" id="submitCo" style="flex:1">Подтвердить заказ</button></div>`;
   } else if(view==='pay'){
     $('#dTitle').textContent='Оплата';
-    B.innerHTML=`<div class="paybox"><div class="eyebrow">Пример оплаты</div><div class="amt">${rub(order.sum)}</div><p class="hint">Это демонстрация. Банковские данные не нужны, деньги не списываются.</p><button class="btn solid" type="button" id="payNow">Завершить пример</button></div>`;
+    B.innerHTML=`<div class="paybox"><div class="eyebrow">Пример оплаты</div><div class="amt">${rub(order.sum)}</div><p class="hint">Это демонстрация. Банковские данные не нужны, деньги не списываются.</p>${renderPickupSchedule(order.pickupItems)}<button class="btn solid" type="button" id="payNow">Завершить пример</button></div>`;
     F.innerHTML=`<button class="btn" type="button" id="back2">Изменить заказ</button>`;
   } else if(view==='done'){
     $('#dTitle').textContent='Спасибо!';
-    B.innerHTML=`<div class="empty" style="color:var(--ink)"><div class="eyebrow">Пример оформления</div><h3 style="font-size:30px;margin:12px 0">Всё готово</h3><p>Это был пример: заказ не передан в пекарню, оплаты не было.</p><a class="textlink" href="tel:+79852270561">Позвонить на Сукромку ↗</a></div>`;
+    B.innerHTML=`<div class="empty" style="color:var(--ink)"><div class="eyebrow">Пример оформления</div><h3 style="font-size:30px;margin:12px 0">Всё готово</h3><p>Это был пример: заказ не передан в пекарню, оплаты не было.</p>${renderPickupSchedule(order.pickupItems)}<a class="textlink" href="tel:+79852270561">Позвонить на Сукромку ↗</a></div>`;
     F.innerHTML=`<button class="btn" type="button" id="dClose2">Вернуться на сайт</button>`;
   }
 }
 $('#drawer').addEventListener('change',e=>{if(e.target.name==='how')$('#addrF').hidden=e.target.value!=='Доставка'});
 $('#drawer').addEventListener('click',e=>{
   const t=e.target.closest('button,a');if(!t)return;
-  if(t.id==='toCat'||t.id==='cartContacts'){closeCart();return}
+  if(t.id==='toCat'||t.id==='cartContacts'||t.id==='cartPreorder'){closeCart();return}
   if(t.dataset.li!==undefined){cart[+t.dataset.li].q++;save();renderDrawer();renderGrid()}
   if(t.dataset.ld!==undefined){const x=cart[+t.dataset.ld];if(x.q>(x.min||1))x.q--;else cart.splice(+t.dataset.ld,1);save();renderDrawer();renderGrid()}
   if(t.dataset.lr!==undefined){cart.splice(+t.dataset.lr,1);save();renderDrawer();renderGrid()}
-  if(t.id==='toCo' && total() !== null){view='co';renderDrawer()}
+  if(t.id==='toCo' && total() !== null && !hasUnavailableHolidayPickup(moscowDate())){view='co';renderDrawer()}
   if(t.id==='back'||t.id==='back2'){view=t.id==='back'?'cart':'co';renderDrawer()}
   if(t.id==='submitCo'){
+    if (hasUnavailableHolidayPickup(moscowDate())) {view='cart';renderDrawer();return}
     const name=$('#c-name').value.trim(),phone=$('#c-phone').value.trim();
     if(!name||phone.replace(/\D/g,'').length<10){$('#coErr').textContent='Укажите имя и телефон, чтобы мы подтвердили заказ.';$('#coErr').hidden=false;return}
     if(!$('#c-ok').checked){$('#c-ok').closest('.consent').classList.add('bad');$('#coErr').textContent='Подтвердите, что ознакомились с условиями примера.';$('#coErr').hidden=false;return}
     const exclusiveDate=$('#c-exclusive');
-    if(exclusiveDate && !exclusiveDate.reportValidity()) return;
+    const regularDate=$('#c-date');
+    if([exclusiveDate,regularDate].some(field=>field && !field.reportValidity())) return;
+    const pickupItems=cart.map(item=>({
+      name:item.name, vl:item.vl, q:item.q,
+      pickupDate:item.pre==='holiday'?item.pickupDate
+        : item.pre==='exclusive'?exclusiveDate?.value
+        : item.pre?document.getElementById('c-pre-'+item.pre)?.value
+        : regularDate?.value
+    }));
     const how=document.querySelector('input[name=how]:checked').value+(document.querySelector('input[name=how]:checked').value==='Доставка'?': '+$('#c-addr').value:'');
     const pay=document.querySelector('input[name=pay]:checked').value;
-    order={no:'МН-'+String(Date.now()).slice(-5),sum:total(),phone,how,pre:[...document.querySelectorAll('select[data-pre]')].map(x=>x.dataset.pre+' — '+x.value).concat(cart.filter(item=>item.pre==='holiday').map(item=>item.name+' — '+item.opt), exclusiveDate ? ['Исключительно для вас — '+exclusiveDate.value] : []).join(', '),paid:false};
+    order={no:'МН-'+String(Date.now()).slice(-5),sum:total(),phone,how,pickupItems,paid:false};
     if(pay==='online'){view='pay'}else{view='done';cart=[];save();renderGrid()}
     renderDrawer();
   }

@@ -1,15 +1,16 @@
 (() => {
 'use strict';
 const el=id=>document.getElementById(id);
-const names={craft:'Наше ремесло',catalog:'Каталог',food:'Еда',about:'Про нас',awards:'Награды пекарни',founder:'Слово основателя',journal:'Трактат пекарни',specialty:'Спешелти',contacts:'Контакты',wholesale:'Для своих',stollen:'Штоллен',panettone:'Панеттоне'};
+const names={collection:'Булочки и не только',seasonal:'Исключительно для вас',loyalty:'Для своих',craft:'Наше ремесло',catalog:'Каталог',food:'Еда',about:'История',awards:'Награды пекарни',founder:'Слово основателя',journal:'Трактат пекарни',specialty:'Спешелти',contacts:'Контакты',wholesale:'Партнёрам',stollen:'Штоллен',panettone:'Панеттоне'};
 const areas=[...document.querySelectorAll('main > [data-area]')];
-const separateAreas=new Set(['wholesale','specialty',...Object.keys(SEASONAL)]);
+const homeAreas=new Set(['cover','collection','seasonal','contacts']);
+const separateAreas=new Set(['catalog','food','about','loyalty','wholesale','specialty','journal',...Object.keys(SEASONAL)]);
 function menu(open){
  el('menuToggle').setAttribute('aria-expanded',String(open));
  el('menuToggle').setAttribute('aria-label',open?'Закрыть меню':'Открыть меню');el('mobileNav').hidden=!open;
 }
 function route(initial){
- let key=location.hash.slice(1);
+ let key=location.hash.slice(1)||document.body.dataset.page||'';
  if (['stollen','panettone','foodcake'].includes(key)) {
    location.replace('preorder/#' + key);
    return;
@@ -17,24 +18,24 @@ function route(initial){
  const chosenProduct = key.startsWith('product-') ? P.find(p => p.id === key.slice(8)) : null;
  if (chosenProduct) {
    selectCategory(chosenProduct.c);
-   const position = P.filter(p => p.c === chosenProduct.c).findIndex(p => p.id === chosenProduct.id);
-   if (visibleProducts <= position) {
-     visibleProducts = 8 * Math.ceil((position + 1) / 8);
-     renderGrid(false);
-   }
    key = 'catalog';
  }
  else if(key==='sets'){selectCategory('sets');key='catalog'}
  else if(key==='exclusive'){selectCategory('exclusive');key='catalog'}
- else if(key==='catalog' && cat==='exclusive'){selectCategory('bread')}
+ else if(key==='catalog'){
+   const category=new URLSearchParams(location.search).get('category');
+   if(CATS.some(item=>item.id===category))selectCategory(category);
+   else if(cat==='exclusive')selectCategory('bread');
+ }
  if(!Object.hasOwn(names,key)||(SEASONAL[key]&&!SEASONAL[key].open))key='top';
- const areaKey=key==='founder'?'wholesale':key;
+ const areaKey=key==='founder'||key==='craft'?'wholesale':key==='awards'?'about':key;
  const separate=separateAreas.has(areaKey);
  document.body.dataset.view=key in SEASONAL?key:'home';document.body.classList.toggle('opt-page',areaKey==='wholesale');
- areas.forEach(a=>{a.hidden=separate?a.dataset.area!==areaKey:separateAreas.has(a.dataset.area)});
- el('breadcrumbs').hidden=!separate || ['specialty','wholesale'].includes(areaKey);el('crumbName').textContent=names[key]||'';
+ document.body.dataset.section=separate?areaKey:'';
+ areas.forEach(a=>{a.hidden=separate?a.dataset.area!==areaKey:!homeAreas.has(a.dataset.area)});
+ el('breadcrumbs').hidden=true;el('crumbName').textContent=names[key]||'';
  const section = key === 'awards' ? 'about' : areaKey;
- document.querySelectorAll('header nav a').forEach(a=>{if(a.hash==='#'+section)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
+ document.querySelectorAll('header nav a').forEach(a=>{if(a.hash==='#'+section||a.getAttribute('href')===(section==='about'?'history.html':section+'.html'))a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
  menu(false);
  const target=chosenProduct ? el('grid').querySelector('[data-card="' + chosenProduct.id + '"]') : key==='top'||(separate&&key===areaKey)?null:el(key);
  function move(){if(target)target.scrollIntoView({block:'start',behavior:'instant'});else scrollTo({top:0,behavior:'instant'})}
@@ -208,7 +209,7 @@ el('dialogPrev').onclick=()=>dialogTurn(-1);el('dialogNext').onclick=()=>dialogT
 dlg.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();dialogTurn(e.key==='ArrowRight'?1:-1)}});
 for(const node of [el('dishZoom'),dlg]){let pt=null,avoid=false;node.addEventListener('touchstart',e=>{pt=[e.touches[0].clientX,e.touches[0].clientY];avoid=false},{passive:true});node.addEventListener('touchend',e=>{if(!pt)return;const dx=e.changedTouches[0].clientX-pt[0],dy=e.changedTouches[0].clientY-pt[1];if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5){(node===dlg?dialogTurn:step)(dx<0?1:-1);avoid=true}pt=null},{passive:true});node.addEventListener('click',e=>{if(avoid){e.preventDefault();e.stopImmediatePropagation();avoid=false}},true)}
 mobile.addEventListener('change',()=>renderCard(false));renderList();
-if(param&&unfold&&location.hash==='#food'){requestAnimationFrame(()=>requestAnimationFrame(()=>requestAnimationFrame(()=>{list.children[chosen].firstElementChild.scrollIntoView({block:'start',behavior:'instant'})})));}
+if(param&&unfold&&(location.hash==='#food'||document.body.dataset.page==='food')){requestAnimationFrame(()=>requestAnimationFrame(()=>requestAnimationFrame(()=>{list.children[chosen].firstElementChild.scrollIntoView({block:'start',behavior:'instant'})})));}
 })();
 
 document.getElementById('tradeApply').addEventListener('click',()=>{const field=document.getElementById('o-company');(field||document.getElementById('optWrap')).scrollIntoView({block:'center'});field?.focus({preventScroll:true});});

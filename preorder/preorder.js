@@ -45,8 +45,10 @@
     });
   });
 
-  const formatter = new Intl.DateTimeFormat('ru-RU', {day:'numeric', month:'long', year:'numeric', timeZone:'UTC'});
-  const today = new Intl.DateTimeFormat('sv-SE', {timeZone:'Europe/Moscow'}).format(new Date());
+  function updatePickupMin(pickup) {
+    const today = moscowDate();
+    pickup.min = today > HOLIDAY_PICKUP_START ? today : HOLIDAY_PICKUP_START;
+  }
 
   function product(group) {
     const form = group.querySelector('form');
@@ -97,7 +99,8 @@
     const form = group.querySelector('form');
     const quantity = form.elements.quantity;
     const pickup = form.elements.pickup;
-    if (!pickup.min || pickup.min < today) pickup.min = today;
+    updatePickupMin(pickup);
+    pickup.addEventListener('focus', () => updatePickupMin(pickup));
     form.querySelector('[type=submit]').disabled = false;
     function updateQuantity() {
       form.querySelector('[data-quantity-step="-1"]').disabled = !quantity.value || quantity.valueAsNumber <= 1;
@@ -121,11 +124,12 @@
     });
     form.addEventListener('submit', event => {
       event.preventDefault();
+      updatePickupMin(pickup);
       if (!form.reportValidity()) return;
       const item = product(group);
       addHolidayPreorder({
         id: 'holiday-' + item.id, name: item.name, vl: item.size, price: item.price,
-        pickupDate: pickup.value, opt: formatter.format(pickup.valueAsDate), pre: 'holiday'
+        pickupDate: pickup.value, opt: pickupDateLabel(pickup.value), pre: 'holiday'
       }, quantity.valueAsNumber);
     });
   });
