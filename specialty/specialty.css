@@ -150,20 +150,21 @@ html:has(#latte-view[open]) { overflow: hidden; }
 #latte-gallery .latte-showcase-header h2 { margin: 0; }
 
 #latte-pause {
+  position: relative;
+  z-index: 2;
+  touch-action: manipulation;
   display: grid;
   place-items: center;
-  flex: 0 0 44px;
-  width: 44px;
-  height: 44px;
-  padding: 0;
+  flex: 0 0 auto;
+  min-height: 44px;
+  padding: 0 12px;
   border: 1px solid #a47755;
   background: #211c17;
   color: #f5eee3;
   cursor: pointer;
 }
 
-#latte-pause span::before { content: 'Ⅱ'; }
-#latte-pause[data-paused="true"] span::before { content: '▶'; font-size: .75rem; }
+#latte-pause:focus-visible { outline: 2px solid #d7a77d; outline-offset: 3px; }
 
 .latte-film {
   overflow-x: auto;
@@ -186,8 +187,9 @@ html:has(#latte-view[open]) { overflow: hidden; }
   to { transform: translateX(calc(-50% - var(--gap) / 2)); }
 }
 
-#latte-gallery .latte-track.still { animation: none; }
-.latte-film:hover .latte-track, .latte-film:focus-within .latte-track { animation-play-state: paused; }
+#latte-gallery .latte-track.still { animation-play-state: paused; }
+#latte-gallery .latte-film:hover .latte-track,
+#latte-gallery .latte-film:focus-within .latte-track { animation-play-state: paused; }
 
 .latte-track .latte-tile {
   display: block;
@@ -207,5 +209,8 @@ html:has(#latte-view[open]) { overflow: hidden; }
 .latte-track .latte-tile:focus-visible { outline: 2px solid #d7a77d; outline-offset: -3px; }
 
 @media (prefers-reduced-motion: reduce) {
-  #latte-gallery .latte-track { animation: none; }
+  #latte-gallery .latte-track:not(.is-playing) { animation: none; }
+  #latte-gallery .latte-track.is-playing { animation: latte-film-pan 65s linear infinite !important; }
+  #latte-gallery .latte-film:hover .latte-track.is-playing,
+  #latte-gallery .latte-film:focus-within .latte-track.is-playing { animation-play-state: paused !important; }
 }
