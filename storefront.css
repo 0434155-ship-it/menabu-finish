@@ -258,5 +258,20 @@
   .history-story-closing { letter-spacing: -.02em; }
 }
 
+@media (min-width: 1000px) {
+  @supports (grid-template-rows: subgrid) {
+    .history-story-chapter {
+      display: grid;
+      grid-row: opening-start / span 8;
+      grid-template-rows: subgrid;
+      align-items: start;
+      row-gap: clamp(16px, 1.4vw, 24px);
+    }
+    .history-story .history-story-chapter > *,
+    .history-story-group > :last-child { margin-block: 0; }
+    .history-story .history-story-chapter > blockquote { padding-block: 0; }
+  }
+}
+
 #wholesale .trade-content > .craft { background: transparent; padding: 0; border: 0; }
 #wholesale .trade-content > .craft > .shell { width: auto; padding-inline: 0; }
