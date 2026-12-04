@@ -120,8 +120,7 @@ const photos=[
  ['img/2000_1c.jpg','Слоёное тесто и шоколад','2000'],
  ['img/1992_1.jpg','Свежая партия булочек','1992'],
  ['img/1949_1.jpg','Десерт с малиной','1949'],
- ['img/1459_1.jpg','Ягодные тарты','1459'],
- ['muka/bar.webp','Круассаны у деревянной стойки',null]];
+ ['img/1459_1.jpg','Ягодные тарты','1459']];
 const reel=el('reel'),frag=document.createDocumentFragment();
 for(let repeat=0;repeat<2;repeat++)photos.forEach(([src,alt,post],i)=>{const a=document.createElement('a');if(post){a.href='https://t.me/menabu_bakery/'+post;a.target='_blank';a.rel='noopener'}else{a.href='#about'}a.className='frame';if(repeat){a.tabIndex=-1;a.setAttribute('aria-hidden','true')}const im=document.createElement('img');im.src=mnbMedia(src);im.loading='lazy';im.alt=repeat?'':alt;const cap=document.createElement('span');cap.textContent=alt;a.append(im,cap);frag.append(a)});
 reel.replaceChildren(frag);
