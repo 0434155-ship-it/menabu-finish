@@ -347,7 +347,7 @@ window.CATALOG_VIEWS = {
   ],
   "p54": [
     [
-      "muka/catalog/33-1.webp"
+      "muka/catalog/lemon-cake-studio.webp"
     ]
   ],
   "p55": [
