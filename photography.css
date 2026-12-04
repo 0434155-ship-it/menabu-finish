@@ -376,17 +376,6 @@
 
 #catalog [data-card="p37-blueberry"] { --photo-focus: 50% 55%; }
 
-/* Dark edges of the source carry through the wide preview while all three
-   pieces remain visible at their original proportions. */
-#catalog #grid :is([data-card="p59"], [data-card="p58"]) .ph.catalog-photo {
-  --photo-fit: contain;
-  background: #111110;
-}
-#catalog #grid :is([data-card="p59"], [data-card="p58"]) .catalog-photo img {
-  inset: -8% 0 auto;
-  height: 115%;
-  object-fit: contain;
-}
 /* Preserve the counter crop and limit enlargement on wide viewports. */
 #about .story-portrait { overflow: hidden; }
 #about .story-portrait svg {

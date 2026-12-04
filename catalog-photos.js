@@ -368,17 +368,17 @@ window.CATALOG_VIEWS = {
   ],
   "p58": [
     [
-      "muka/catalog/32-2.webp"
+      "muka/catalog/eskimo-studio.webp"
     ]
   ],
   "p59": [
     [
-      "muka/catalog/32-1.webp"
+      "muka/catalog/cake-pop-studio.webp"
     ]
   ],
   "p60": [
     [
-      "muka/catalog/32-3.webp"
+      "muka/catalog/chocolate-lips-studio.webp"
     ]
   ],
   "p61": [

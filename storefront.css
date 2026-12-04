@@ -222,7 +222,6 @@
 .history-story-intro > p,
 .history-story .history-story-chapter-title {
   max-width: 32ch;
-  color: var(--wine);
   font: 400 clamp(20px, 2vw, 28px)/1.45 var(--story-type);
   letter-spacing: normal;
   text-wrap: wrap;
@@ -230,6 +229,7 @@
 .history-story .history-story-chapter-title {
   grid-area: title;
   margin: 0;
+  color: var(--wine);
 }
 .history-story blockquote {
   margin: 28px 0;
@@ -272,6 +272,8 @@
     .history-story .history-story-chapter > blockquote { padding-block: 0; }
   }
 }
+
+#wholesale #optForm .consent { color: inherit; }
 
 #wholesale .trade-content > .craft { background: transparent; padding: 0; border: 0; }
 #wholesale .trade-content > .craft > .shell { width: auto; padding-inline: 0; }
