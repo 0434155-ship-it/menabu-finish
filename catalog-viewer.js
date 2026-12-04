@@ -9,13 +9,13 @@
   const options = document.getElementById('viewOptions');
   const closeButton = document.getElementById('closeCatalogViewer');
   const status = document.getElementById('viewStatus');
-  let controls = [];
+  let backdropPress = false;
   let trigger, images, productName, active = 0, generation = 0;
 
   function showPhoto(index) {
     const request = ++generation;
     active = index;
-    controls.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
+    position.textContent = (index + 1) + ' / ' + images.length;
     const description = viewLabel(images[index], index);
     status.textContent = '';
     photo.style.visibility = 'hidden';
@@ -24,10 +24,13 @@
     const loader = new Image();
     loader.onload = () => {
       if (request !== generation || !viewer.open) return;
+      viewer.style.setProperty('--viewer-photo-ratio', String(loader.naturalWidth / loader.naturalHeight));
       photo.alt = productName + ' — ' + description.toLowerCase();
       photo.src = source;
       photo.style.visibility = 'visible';
-      status.textContent = description;
+      status.textContent = images.length > 1
+        ? description + ' (' + (index + 1) + ' из ' + images.length + ')'
+        : description;
     };
     loader.onerror = () => {
       if (request !== generation || !viewer.open) return;
@@ -51,22 +54,10 @@
     trigger = button;
     productName = product.n;
     caption.textContent = productName;
-    const annual = product.c === 'annual';
-    const numbered = annual || images.length > 4;
-    controls = images.map((path, i) => {
-      const control = document.createElement('button');
-      const label = viewLabel(path, i);
-      control.type = 'button';
-      control.textContent = numbered ? String(i + 1) : label;
-      if (numbered) control.setAttribute('aria-label', annual ? label : `Фото ${i + 1}: ${label}`);
-      control.addEventListener('click', () => {
-        if (i !== active) showPhoto(i);
-      });
-      return control;
-    });
-    options.replaceChildren(...controls);
-    options.hidden = controls.length < 2;
-    options.classList.toggle('has-numbered-views', numbered);
+    options.hidden = images.length < 2;
+    viewer.classList.toggle('has-photo-navigation', !options.hidden);
+    const cover = button.closest('.catalog-media')?.querySelector('img');
+    viewer.style.setProperty('--viewer-photo-ratio', String(cover?.naturalHeight ? cover.naturalWidth / cover.naturalHeight : 4 / 3));
     document.documentElement.classList.add('catalog-viewing');
     viewer.showModal();
     closeButton.focus({ preventScroll: true });
@@ -91,17 +82,54 @@
   }
   grid.addEventListener('pointerover', preload);
   grid.addEventListener('focusin', preload);
+  function stepPhoto(step) {
+    if (images.length < 2) return;
+    showPhoto((active + step + images.length) % images.length);
+  }
+
+  function arrow(label, direction, step) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'viewer-' + direction;
+    button.setAttribute('aria-label', label);
+    button.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-6-6 6 6-6 6"/></svg>';
+    button.addEventListener('click', () => stepPhoto(step));
+    return button;
+  }
+
+  const position = document.createElement('span');
+  position.className = 'viewer-position';
+  position.setAttribute('aria-hidden', 'true');
+  options.setAttribute('aria-label', 'Фотографии изделия');
+  options.replaceChildren(
+    arrow('Предыдущее фото', 'prev', -1),
+    position,
+    arrow('Следующее фото', 'next', 1)
+  );
+
+  function pressedBackdrop(event) {
+    if (event.target !== viewer) return false;
+    const rect = viewer.getBoundingClientRect();
+    return event.clientX < rect.left || event.clientX > rect.right ||
+      event.clientY < rect.top || event.clientY > rect.bottom;
+  }
+
   closeButton.addEventListener('click', () => viewer.close());
+  viewer.addEventListener('pointerdown', event => { backdropPress = pressedBackdrop(event); });
+  viewer.addEventListener('click', event => {
+    if (backdropPress && pressedBackdrop(event)) viewer.close();
+    backdropPress = false;
+  });
   viewer.addEventListener('keydown', event => {
     if (images.length > 1 && ['ArrowRight','ArrowLeft'].includes(event.key)) {
       event.preventDefault();
-      const step = event.key === 'ArrowRight' ? 1 : -1;
-      showPhoto((active + step + images.length) % images.length);
+      stepPhoto(event.key === 'ArrowRight' ? 1 : -1);
     }
   });
   viewer.addEventListener('close', () => {
     if (viewer.open) return;
     generation++;
+    backdropPress = false;
     photo.style.visibility = 'hidden';
     photo.removeAttribute('src');
     message.hidden = true;

@@ -4,11 +4,11 @@ const cartHome = cartOnly ? '../' : '';
 if (!cartOnly) document.documentElement.classList.add('js');
 const CATS=[
  {id:'bread',name:'Хлеб на закваске',icon:'i-loaf',img:'1759_1',kick:'холодная ферментация от 12 часов'},
+ {id:'annual',name:'Только раз в году',icon:'i-cake',img:'1727_1',kick:'сезонные десерты'},
  {id:'puff',name:'Слоёное и булочки',icon:'i-croissant',img:'1992_1',kick:'масло 82,5%, раскатка вручную'},
  {id:'baking',name:'Выпечка',icon:'i-loaf',img:'1992_1',kick:'булочки, пирожки и бублики'},
  {id:'canele',name:'Канеле',icon:'i-canele',img:'1645_2',kick:'бордоская классика'},
  {id:'dessert',name:'Десерты',icon:'i-cake',img:'1727_1',kick:'обновляем витрину каждый сезон'},
- {id:'annual',name:'Только раз в году',icon:'i-cake',img:'1727_1',kick:'сезонные десерты'},
  {id:'cakes',name:'Торты',icon:'i-cake',img:'1009_1',kick:'целиком или по частям'},
  {id:'sand',name:'Сэндвичи',icon:'i-sandwich',img:'1012_4c',kick:'на нашем хлебе и круассанах'},
  {id:'sets',name:'Наборы',icon:'i-cake',img:'2093_1',kick:'подарки с вниманием к деталям'},
@@ -124,11 +124,16 @@ function productViews(id, index) {
 
 function viewLabel(path, index) {
   if (path.startsWith('muka/catalog/annual/')) return 'Фото ' + (index + 1);
+  if (path.startsWith('muka/catalog/sets/')) {
+    if (index === 0) return 'Набор целиком';
+    return path.endsWith('/spheres-handle.png') ? 'Упаковка' : 'Крупный план';
+  }
   const labels = {
     'muka/catalog/dragon-roll.webp': 'Целиком',
     'muka/catalog/dragon-roll-detail.webp': 'Крупный план',
     'muka/catalog/pumpkin-close.webp': 'Крупный план',
     'muka/november/baguettes.webp': 'Крупный план',
+    'muka/product/024.webp': 'Целиком',
     'muka/november/french-oven.webp': 'В печи',
     'muka/catalog/19-3.webp': 'В разрезе',
     'muka/catalog/10-2.webp': 'В разрезе',
@@ -178,7 +183,7 @@ function card(p){
   const ingredients = vr.ingredients || p.ingredients;
   const description = p.d ? `<p class="desc">${esc(p.d)}</p>` : '';
   const composition = ingredients ? `<details class="product-ingredients"><summary>${p.c==='sets'?'Наполнение':'Состав'}</summary><p>${esc(ingredients)}</p></details>` : '';
-  const purchase = seasonal && !priced ? '' : `<div class="buy"><span class="price">${priceLabel}${unit}</span>${priced ? ctl : inquiry}</div>`;
+  const purchase = !unitLabel && !priced ? '' : `<div class="buy"><span class="price">${priceLabel}${unit}</span>${priced ? ctl : inquiry}</div>`;
   return `<article class="card${p.c==='sets'?' set-card':''}" data-card="${p.id}"><div class="catalog-media">${ph}${hint}</div>
   <h3>${esc(p.n)}</h3>${description}${composition}${p.min?`<p class="note-min">Заказ от ${p.min} шт.</p>`:''}${vars}
   ${purchase}</article>`;

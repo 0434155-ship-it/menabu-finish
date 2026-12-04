@@ -371,12 +371,20 @@
 #catalog [data-card="p58"] { --photo-focus: 50% 65%; }
 #catalog [data-card="p60"] { --photo-focus: 50% 68%; }
 #catalog [data-card="p54"] { --photo-focus: 50% 54%; }
+#catalog #grid .card[data-card="p61"] .ph.catalog-photo {
+  background: #d3d1ca url("muka/thumbs/catalog-desserts-toffee-480.webp") center 14% / 245% auto no-repeat;
+}
 #catalog #grid .card[data-card="p61"] .ph.catalog-photo img {
-  inset: 50% auto auto 50%;
-  width: 80%;
-  height: 125%;
-  object-position: center 85%;
-  transform: translate(-50%, -50%) rotate(-90deg);
+  inset: 54% auto auto 52%;
+  width: 72%;
+  height: 135%;
+  object-position: center;
+  transform-origin: 49% 63%;
+  transform: translate(-49%, -63%) rotate(40deg);
+  /* Blend the original background at the rotated edges, outside the wrapper. */
+  mask-image: linear-gradient(to right, transparent, #000 5%, #000 94%, transparent),
+    linear-gradient(to bottom, transparent 19%, #000 30%, #000 96%, transparent);
+  mask-composite: intersect;
 }
 #catalog [data-card="p55"] { --photo-focus: 50% 54%; }
 #catalog [data-card="p51"] { --photo-focus: 50% 56%; }
@@ -595,6 +603,8 @@
     grid-template-areas: "title" "points" "photo";
   }
 }
+
+#catalog #grid[data-category="sets"] .set-card:not([data-card="set-basket"]) .ph.catalog-photo { aspect-ratio: 16 / 9; }
 
 #catalog #grid[data-category="annual"] .ph.catalog-photo { aspect-ratio: 5 / 4; }
 #catalog #grid[data-category="annual"] [data-card="annual-snowman"] { --photo-focus: 50% 50%; }

@@ -18,8 +18,8 @@ window.CATALOG_VIEWS = {
   ],
   "p3": [
     [
-      "muka/product/024.webp",
-      "muka/november/baguettes.webp"
+      "muka/november/baguettes.webp",
+      "muka/product/024.webp"
     ]
   ],
   "p4": [
@@ -530,8 +530,9 @@ window.CATALOG_VIEWS = {
       "muka/catalog/annual/tiramisu-7.png"
     ]
   ],
-  "set-eclairs": [["img/2093_1.jpg"]],
-  "set-spheres": [["muka/catalog/sphere-gift-dark.jpg"]],
-  "set-shell-desserts": [["muka/catalog/shell-desserts-ribbon.jpg"]],
+  "set-eclairs": [["muka/catalog/sets/eclairs.png", "muka/catalog/sets/eclairs-detail.png"]],
+  "set-spheres": [["muka/catalog/sets/spheres.png", "muka/catalog/sets/spheres-handle.png", "muka/catalog/sets/spheres-detail.png"]],
+  "set-shell-desserts": [["muka/catalog/sets/shell-desserts.png", "muka/catalog/sets/shell-desserts-detail.png"]],
+  "set-nuts": [["muka/catalog/sets/nuts.png", "muka/catalog/sets/nuts-detail.png"]],
   "set-basket": [["muka/catalog/gift-basket-dark.jpg"]]
 };
