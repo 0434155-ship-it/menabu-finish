@@ -186,6 +186,8 @@
   border-bottom: 1px solid var(--line);
 }
 .history-story-copy {
+  position: relative;
+  isolation: isolate;
   display: grid;
   grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr);
   grid-template-areas: "heading heading" "intro title" "opening named";
@@ -198,11 +200,14 @@
 .history-story-intro { grid-area: intro; }
 .history-story-chapter--opening { grid-area: opening; }
 .history-story-chapter--named { grid-area: named; }
-.history-story-art {
-  width: min(100%, clamp(180px, 24vw, 290px));
-  aspect-ratio: 712 / 797;
-  margin: clamp(32px, 5vw, 68px) auto 0;
-  background: url("muka/history-grandmothers.svg") center / contain no-repeat;
+.history-story-copy::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url("muka/history-grandmothers.svg") center 48% / min(94%, 54rem) auto no-repeat;
+  opacity: .11;
+  pointer-events: none;
 }
 .history-story h1,
 .history-story h2 {
@@ -216,7 +221,6 @@
 .history-story h1 > span { display: block; }
 .history-story .history-story-chapter-title {
   grid-area: title;
-  align-self: end;
   margin: 0;
   font-size: clamp(26px, 2.85vw, 43px);
   text-wrap: wrap;
@@ -224,6 +228,7 @@
 .history-story p { margin: 0 0 1em; }
 .history-story-intro > p {
   max-width: 32ch;
+  color: var(--wine);
   font: 400 clamp(20px, 2vw, 28px)/1.45 var(--story-type);
 }
 .history-story blockquote {
