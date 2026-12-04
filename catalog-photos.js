@@ -342,7 +342,7 @@ window.CATALOG_VIEWS = {
   ],
   "p53": [
     [
-      "muka/catalog/33-2.webp"
+      "muka/catalog/medovik-blue-studio.webp"
     ]
   ],
   "p54": [
@@ -357,12 +357,12 @@ window.CATALOG_VIEWS = {
   ],
   "p56": [
     [
-      "muka/catalog/cranberry-cookie.webp"
+      "muka/catalog/cranberry-cookie-blue-studio.webp"
     ]
   ],
   "p57": [
     [
-      "muka/catalog/34-2.webp",
+      "muka/catalog/mint-spinach-cookie-blue-studio.webp",
       "muka/product/078.webp"
     ]
   ],
@@ -383,7 +383,7 @@ window.CATALOG_VIEWS = {
   ],
   "p61": [
     [
-      "muka/catalog/33-4.webp"
+      "muka/catalog/toffee-blue-studio.webp"
     ]
   ],
   "p62": [
