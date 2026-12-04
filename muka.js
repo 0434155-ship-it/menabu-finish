@@ -1,7 +1,7 @@
 (() => {
 'use strict';
 const el=id=>document.getElementById(id);
-const names={collection:'Булочки и не только',seasonal:'Исключительно для вас',loyalty:'Для своих',craft:'Наше ремесло',catalog:'Каталог',food:'Еда',about:'История',awards:'Награды пекарни',founder:'Слово основателя',journal:'Трактат пекарни',specialty:'Спешелти',contacts:'Контакты',wholesale:'Партнёрам',stollen:'Штоллен',panettone:'Панеттоне'};
+const names={collection:'Булочки и не только',seasonal:'Исключительно для вас',loyalty:'Для своих',craft:'Наше ремесло',catalog:'Каталог',food:'Кухня',about:'История',awards:'Награды пекарни',founder:'Слово основателя',journal:'Трактат пекарни',specialty:'Спешелти',contacts:'Контакты',wholesale:'Партнёрам',stollen:'Штоллен',panettone:'Панеттоне'};
 const areas=[...document.querySelectorAll('main > [data-area]')];
 const homeAreas=new Set(['cover','collection','seasonal','contacts']);
 const separateAreas=new Set(['catalog','food','about','loyalty','wholesale','specialty','journal',...Object.keys(SEASONAL)]);
