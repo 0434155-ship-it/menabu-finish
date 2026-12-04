@@ -185,25 +185,24 @@
   background: var(--milk);
   border-bottom: 1px solid var(--line);
 }
-.history-story-header {
-  display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr);
-  align-items: center;
-  gap: clamp(24px, 5vw, 80px);
-  margin-bottom: clamp(35px, 5vw, 74px);
-}
-.history-story-art {
-  width: min(100%, 420px);
-  height: clamp(240px, 32vw, 430px);
-  justify-self: center;
-  background: url("muka/history-grandmothers.svg") center / contain no-repeat;
-}
 .history-story-copy {
   display: grid;
   grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr);
-  gap: clamp(26px, 6vw, 96px);
+  grid-template-areas: "heading heading" "intro title" "opening named";
+  column-gap: clamp(26px, 6vw, 96px);
+  row-gap: clamp(24px, 3.2vw, 46px);
+  align-items: start;
   color: var(--ink);
   font: 400 clamp(16px, 1.4vw, 18px)/1.7 var(--sans);
+}
+.history-story-intro { grid-area: intro; }
+.history-story-chapter--opening { grid-area: opening; }
+.history-story-chapter--named { grid-area: named; }
+.history-story-art {
+  width: min(100%, clamp(180px, 24vw, 290px));
+  aspect-ratio: 712 / 797;
+  margin: clamp(32px, 5vw, 68px) auto 0;
+  background: url("muka/history-grandmothers.svg") center / contain no-repeat;
 }
 .history-story h1,
 .history-story h2 {
@@ -213,8 +212,15 @@
   letter-spacing: -.038em;
   text-wrap: balance;
 }
+.history-story h1 { grid-area: heading; margin: 0; }
 .history-story h1 > span { display: block; }
-.history-story h2 { font-size: clamp(26px, 2.85vw, 43px); text-wrap: wrap; }
+.history-story .history-story-chapter-title {
+  grid-area: title;
+  align-self: end;
+  margin: 0;
+  font-size: clamp(26px, 2.85vw, 43px);
+  text-wrap: wrap;
+}
 .history-story p { margin: 0 0 1em; }
 .history-story-intro > p {
   max-width: 32ch;
@@ -235,12 +241,16 @@
   color: var(--wine);
   font: 400 clamp(19px, 2vw, 26px)/1.45 var(--story-type);
 }
-.history-story-closing { font-size: 1rem; }
 .history-story .story-fact dd { color: var(--wine); }
 @media (max-width: 760px) {
-  .history-story-header,
-  .history-story-copy { grid-template-columns: minmax(0, 1fr); }
-  .history-story-art { height: clamp(180px, 57vw, 310px); }
+  .history-story-copy {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "heading" "intro" "opening" "title" "named";
+  }
+}
+
+@media (min-width: 761px) {
+  .history-story-closing { letter-spacing: -.02em; }
 }
 
 #wholesale .trade-content > .craft { background: transparent; padding: 0; border: 0; }

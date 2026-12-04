@@ -3,8 +3,8 @@
 const el=id=>document.getElementById(id);
 const names={collection:'Булочки и не только',seasonal:'Исключительно для вас',loyalty:'Для своих',craft:'Наше ремесло',catalog:'Каталог',food:'Кухня',about:'История',awards:'Награды пекарни',founder:'Слово основателя',journal:'Трактат пекарни',specialty:'Спешелти',contacts:'Контакты',wholesale:'Партнёрам',stollen:'Штоллен',panettone:'Панеттоне'};
 const areas=[...document.querySelectorAll('main > [data-area]')];
-const homeAreas=new Set(['cover','collection','seasonal','contacts']);
-const separateAreas=new Set(['catalog','food','about','loyalty','wholesale','specialty','journal',...Object.keys(SEASONAL)]);
+const homeAreas=new Set(['cover','collection','seasonal']);
+const separateAreas=new Set(['catalog','food','about','loyalty','wholesale','specialty','journal','contacts',...Object.keys(SEASONAL)]);
 function menu(open){
  el('menuToggle').setAttribute('aria-expanded',String(open));
  el('menuToggle').setAttribute('aria-label',open?'Закрыть меню':'Открыть меню');el('mobileNav').hidden=!open;
@@ -32,7 +32,11 @@ function route(initial){
  const separate=separateAreas.has(areaKey);
  document.body.dataset.view=key in SEASONAL?key:'home';document.body.classList.toggle('opt-page',areaKey==='wholesale');
  document.body.dataset.section=separate?areaKey:'';
- areas.forEach(a=>{a.hidden=separate?a.dataset.area!==areaKey:!homeAreas.has(a.dataset.area)});
+ areas.forEach(element=>{
+   const area=element.dataset.area;
+   const visible=separate ? area===areaKey||(areaKey==='contacts'&&area==='journal') : homeAreas.has(area);
+   element.hidden=!visible;
+ });
  el('breadcrumbs').hidden=true;el('crumbName').textContent=names[key]||'';
  const section = key === 'awards' ? 'about' : areaKey;
  document.querySelectorAll('header nav a').forEach(a=>{if(a.hash==='#'+section||a.getAttribute('href')===(section==='about'?'history.html':section+'.html'))a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
