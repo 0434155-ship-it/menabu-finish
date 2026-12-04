@@ -205,31 +205,31 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: url("muka/history-grandmothers.svg") center 48% / min(94%, 54rem) auto no-repeat;
+  background: url("muka/history-grandmothers.svg") center 22% / min(94%, 54rem) auto no-repeat;
   opacity: .11;
   pointer-events: none;
 }
-.history-story h1,
-.history-story h2 {
-  margin: 0 0 24px;
+.history-story h1 {
+  grid-area: heading;
+  margin: 0;
   color: var(--ink);
   font: 400 clamp(34px, 4.7vw, 66px)/1.1 var(--story-type);
   letter-spacing: -.038em;
   text-wrap: balance;
 }
-.history-story h1 { grid-area: heading; margin: 0; }
 .history-story h1 > span { display: block; }
-.history-story .history-story-chapter-title {
-  grid-area: title;
-  margin: 0;
-  font-size: clamp(26px, 2.85vw, 43px);
-  text-wrap: wrap;
-}
 .history-story p { margin: 0 0 1em; }
-.history-story-intro > p {
+.history-story-intro > p,
+.history-story .history-story-chapter-title {
   max-width: 32ch;
   color: var(--wine);
   font: 400 clamp(20px, 2vw, 28px)/1.45 var(--story-type);
+  letter-spacing: normal;
+  text-wrap: wrap;
+}
+.history-story .history-story-chapter-title {
+  grid-area: title;
+  margin: 0;
 }
 .history-story blockquote {
   margin: 28px 0;
