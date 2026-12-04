@@ -130,13 +130,13 @@ header.site-header .winter .season-star, header.site-header .winter .season-star
 .site-header .star-diagonals { fill: #ffd891; }
 .site-header .star-core { fill: #fff; }
 @keyframes site-header-halo { 0%, 100% { opacity: .44; } 50% { opacity: 1; } }
-@media (max-width: 1000px) {
+@media (max-width: 1120px) {
   .site-header .navshell { gap: 12px; }
   .site-header .brandmark img { width: 120px; }
   .site-header nav.main { gap: 15px; }
   .site-header nav.main a { font-size: 13px; }
 }
-@media (max-width: 850px) {
+@media (max-width: 980px) {
   .site-header .navshell { min-height: 61px; }
   .site-header .brandmark img { width: 100px; }
   .site-header .navshell nav.main { display: none; }

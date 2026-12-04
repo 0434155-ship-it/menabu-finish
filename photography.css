@@ -566,7 +566,7 @@
 #wholesale .trade-oven-photo::after { content: none; }
 #wholesale .trade-oven-photo img {
   object-fit: cover;
-  object-position: center;
+  object-position: center 21%;
 }
 #wholesale .trade-scene img {
   width: 100%;

@@ -45,9 +45,10 @@
     });
   });
 
-  function updatePickupMin(pickup) {
+  function updatePickupLimits(pickup) {
     const today = moscowDate();
     pickup.min = today > HOLIDAY_PICKUP_START ? today : HOLIDAY_PICKUP_START;
+    pickup.max = HOLIDAY_PICKUP_END;
   }
 
   function product(group) {
@@ -99,8 +100,8 @@
     const form = group.querySelector('form');
     const quantity = form.elements.quantity;
     const pickup = form.elements.pickup;
-    updatePickupMin(pickup);
-    pickup.addEventListener('focus', () => updatePickupMin(pickup));
+    updatePickupLimits(pickup);
+    pickup.addEventListener('focus', () => updatePickupLimits(pickup));
     form.querySelector('[type=submit]').disabled = false;
     function updateQuantity() {
       form.querySelector('[data-quantity-step="-1"]').disabled = !quantity.value || quantity.valueAsNumber <= 1;
@@ -124,7 +125,7 @@
     });
     form.addEventListener('submit', event => {
       event.preventDefault();
-      updatePickupMin(pickup);
+      updatePickupLimits(pickup);
       if (!form.reportValidity()) return;
       const item = product(group);
       addHolidayPreorder({

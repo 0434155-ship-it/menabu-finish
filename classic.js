@@ -15,7 +15,7 @@ const CATS=[
 ].filter(category => RETAIL_PRODUCTS.some(product => product.c === category.id));
 const P = RETAIL_PRODUCTS;
 const HOLIDAY_PICKUP_START = '2026-12-25';
-const STOLLEN_PICKUP_END = '2026-12-31';
+const HOLIDAY_PICKUP_END = '2027-01-30';
 const moscowDay = new Intl.DateTimeFormat('sv-SE', {timeZone:'Europe/Moscow'});
 const pickupDayLabel = new Intl.DateTimeFormat('ru-RU', {day:'numeric', month:'long', year:'numeric', timeZone:'UTC'});
 
@@ -32,7 +32,7 @@ function parsePickupDate(value) {
 function holidayPickupAllowed(item, today) {
   const date = item.pickupDate;
   return !!parsePickupDate(date) && date >= HOLIDAY_PICKUP_START && date >= today
-    && (!item.id.startsWith('holiday-stollen') || date <= STOLLEN_PICKUP_END);
+    && date <= HOLIDAY_PICKUP_END;
 }
 
 function pickupDateLabel(value) {

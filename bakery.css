@@ -141,7 +141,8 @@ header .mobile-list { top: 100%; }
 .photo-controls .motion-toggle:hover, .journal .motion-toggle:hover { background: #ffffff18; border-color: #f7e9d8; }
 .craft { background: var(--cream); border-block: 1px solid #d9d0c3; padding-block: clamp(38px,4.8vw,72px) clamp(12px,1.2vw,20px); }
 #catalog, .editorial, .contacts { background: var(--milk); }
-.craft > .shell > h2 {
+.craft > .shell > h2,
+#wholesale .trade-content .craft > .shell > h2 {
   margin: 0 0 clamp(24px,3vw,39px); color: #302820;
   font: 400 clamp(32px,3.25vw,54px)/1.15 var(--story-type); letter-spacing: -.036em; text-wrap: balance;
 }
@@ -154,7 +155,8 @@ header .mobile-list { top: 100%; }
 .craft-piece:last-child { padding-inline-end: 0; }
 .craft-piece:nth-child(2) { --d: .08s; }
 .craft-piece:nth-child(3) { --d: .16s; }
-.craft .craft-piece h3 {
+.craft .craft-piece h3,
+#wholesale .trade-content .craft-piece h3 {
   margin: 0; color: #32291f; font: 500 clamp(1.25rem,1.72vw,1.8125rem)/1.15 var(--serif);
   letter-spacing: -.032em; text-transform: none;
 }
@@ -350,15 +352,21 @@ html.catalog-viewing { overflow: hidden; }
 .recent li a { line-height: 1.5; text-underline-offset: .18em; }
 .contacts { padding-bottom: clamp(20px,2.05vw,34px); }
 .contacts .contact-links { min-height: 0; padding: 16px 0 0; margin-top: clamp(18px,2vw,28px); }
-.addresses { grid-template-columns: minmax(0,1fr) minmax(0,1.25fr) auto; }
-.contact-brand { display: inline-flex; align-self: center; justify-self: end; align-items: center; gap: clamp(8px,1.1vw,18px); line-height: 0; }
-.contact-brand img { display: block; height: auto; }
-.contact-art { display: block; width: clamp(70px,6.5vw,112px); aspect-ratio: 248 / 285; overflow: hidden; flex: none; }
-.contact-art img { width: 100%; filter: drop-shadow(0 0 .4px #39332b); }
-.contact-name { width: clamp(138px,12vw,208px); }
-footer { background: #191815; padding-block: 10px; }
-footer .endrow { display: flex; justify-content: space-between; gap: 5px 20px; align-items: baseline; font: 400 .8125rem/1.5 var(--sans); }
-footer .endrow a { color: inherit; text-underline-offset: .18em; }
+.addresses {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  row-gap: clamp(16px, 2.1vw, 28px);
+}
+.addresses > article { display: flex; flex-direction: column; }
+.addresses > article .textlink { align-self: start; margin-bottom: 16px; }
+.addresses > article .contact-map { margin-top: auto; }
+.contact-map {
+  display: block;
+  width: 100%;
+  height: clamp(226px, 23vw, 305px);
+  margin-top: 16px;
+  border: 1px solid var(--line);
+  background: var(--tile);
+}
 .founder { padding: 0; background: #e6dfd4; }
 .founder-layout { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0; align-items: stretch; max-width: 1800px; margin: 0 auto; }
 .founder .founder-portrait { position: relative; width: 100%; min-height: 460px; aspect-ratio: 1100 / 786; overflow: hidden; background: #171716; margin: 0; max-width: none; }
@@ -374,19 +382,14 @@ footer .endrow a { color: inherit; text-underline-offset: .18em; }
 .founder-words p { max-width: 47ch; margin: 0 0 14px; color: #52483f; font: 415 clamp(15px,1.1vw,18px)/1.72 var(--sans); }
 .founder-words p:last-child { margin-bottom: 0; }
 @media (max-width:760px) {
-  .addresses { grid-template-columns: 1fr 1fr; }
-  .contact-brand { grid-column: 1 / -1; justify-self: start; }
   .founder-layout { grid-template-columns: 1fr; }
   .founder .founder-portrait { min-height: 0; }
   .founder-words { padding: 38px var(--gutter) 43px; }
   .founder-words h2 { margin: 17px 0; }
 }
 @media (max-width:570px) {
-  footer { padding-block: 8px; }
-  footer .endrow { gap: 1px 12px; font-size: .75rem; }
   .story-awards { grid-template-columns: 1fr; border-top: 0; padding-top: 0; }
-  .addresses { grid-template-columns: 1fr; }
-  .contact-brand { grid-column: auto; }
+  .addresses { grid-template-columns: minmax(0, 1fr); }
   .founder .founder-portrait { aspect-ratio: 1; }
   .story-figures { grid-template-columns: 1fr; }
   .story-fact { display: grid; grid-template-columns: minmax(102px,.8fr) minmax(0,1.4fr); gap: 14px; align-items: center; padding: 15px 0; border-bottom: 1px solid #d8cfc1; }

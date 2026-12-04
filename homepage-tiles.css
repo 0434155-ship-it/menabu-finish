@@ -1,0 +1,149 @@
+.homepage-tiles {
+  --tiles-paper: #f8f5ee;
+  --tiles-ink: #221c18;
+  --tiles-muted: #66594e;
+  --tiles-wine: #681f2b;
+  --tiles-line: #d6c9b8;
+  padding-block: clamp(28px, 5vw, 62px) clamp(36px, 6vw, 82px);
+  scroll-margin-top: 12px;
+  background: var(--tiles-paper);
+  color: var(--tiles-ink);
+}
+
+.homepage-tiles h2 {
+  margin: 0 0 clamp(16px, 2.4vw, 31px);
+  font: 400 clamp(2.24rem, 4.4vw, 4.6rem)/1.04 var(--serif);
+  letter-spacing: -.038em;
+}
+
+.homepage-tiles-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.homepage-tiles-link {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr) 15px;
+  gap: 12px;
+  align-items: center;
+  box-sizing: border-box;
+  min-height: 76px;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--tiles-line);
+  color: inherit;
+  text-decoration: none;
+}
+
+.homepage-tiles-link img {
+  display: block;
+  width: 52px;
+  height: 52px;
+  object-fit: cover;
+  background: #3a2f26;
+}
+
+.homepage-tiles-link .homepage-tiles-portrait {
+  object-position: 30% center;
+}
+
+.homepage-tiles-text {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.homepage-tiles-name {
+  font: 400 clamp(1.05rem, 1.9vw, 1.57rem)/1.07 var(--serif);
+  letter-spacing: -.017em;
+}
+
+.homepage-tiles-detail {
+  font: 400 .74rem/1.2 var(--sans);
+  color: var(--tiles-muted);
+}
+
+.homepage-tiles-arrow {
+  justify-self: end;
+  font: 400 1rem/1 var(--sans);
+  color: var(--tiles-wine);
+}
+
+.homepage-tiles-link:hover {
+  border-color: #996f62;
+}
+
+.homepage-tiles-link:focus-visible {
+  outline: 2px solid #aa5a65;
+  outline-offset: 3px;
+}
+
+.homepage-tiles-link:is(:hover, :focus-visible) .homepage-tiles-name {
+  color: var(--tiles-wine);
+}
+
+.homepage-tiles-link:hover .homepage-tiles-arrow {
+  transform: translateX(2px);
+}
+
+@media (max-width: 640px) {
+  .homepage-tiles-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+  }
+
+  .homepage-tiles-link {
+    position: relative;
+    grid-template-columns: 39px minmax(0, 1fr);
+    gap: 6px;
+    min-height: 63px;
+    padding: 6px;
+  }
+
+  .homepage-tiles-link img {
+    width: 39px;
+    height: 41px;
+  }
+
+  .homepage-tiles-name {
+    font-size: clamp(.88rem, 4.1vw, 1.13rem);
+  }
+
+  .homepage-tiles-detail {
+    font-size: .61rem;
+    padding-inline-end: 11px;
+  }
+
+  .homepage-tiles-arrow {
+    position: absolute;
+    inset-inline-end: 6px;
+    inset-block-end: 6px;
+    font-size: .75rem;
+  }
+}
+
+@media (max-width: 365px) {
+  .homepage-tiles-link {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+  }
+
+  .homepage-tiles-text {
+    grid-column: 1 / -1;
+  }
+
+  .homepage-tiles-detail {
+    padding-inline-end: 0;
+  }
+
+  .homepage-tiles-arrow {
+    position: static;
+    grid-column: 2;
+    grid-row: 1;
+  }
+}
+
+#contacts:not(:target) {
+  display: none;
+}
