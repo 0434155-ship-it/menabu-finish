@@ -242,7 +242,7 @@
   }
 }
 
-/* Same crop and label positions for every retail card. */
+/* Standard crop and label positions for retail cards. */
 #catalog .card .ph { aspect-ratio: 4 / 3; }
 #catalog :is(.catalog-photo .tag, .catalog-media .photo-hint) {
   z-index: 2;
@@ -290,7 +290,7 @@
   #journal #reel { --frame: clamp(190px, 20vw, 420px); }
 }
 
-/* The tile stays 4:3. Position the actual product within the tile. */
+/* Position the actual product within the tile. */
 #catalog .catalog-media { position: relative; min-width: 0; }
 #catalog .catalog-media .ph { overflow: hidden; }
 #catalog .catalog-media .photo-hint { cursor: pointer; pointer-events: auto; }
@@ -346,11 +346,6 @@
 #catalog [data-card="p13"] { --photo-focus: 50% 40%; }
 #catalog [data-card="p46"] { --photo-focus: 44% 72%; }
 #catalog [data-card^="p46-"] { --photo-focus: 50% 59%; }
-#catalog [data-card="p56"] { --photo-focus: 50% 32%; }
-#catalog [data-card="p53"] { --photo-focus: 55% 70%; }
-#catalog [data-card="p51"] { --photo-focus: 50% 62%; }
-#catalog [data-card="p50"] { --photo-focus: 50% 63%; }
-#catalog [data-card="p48-blueberry"] { --photo-focus: 50% 63%; }
 
 /* Place the subject, rather than the source image, at the center of each tile. */
 #catalog [data-card="p12"] {
@@ -366,14 +361,40 @@
 #catalog [data-card="p40"] { --photo-focus: 50% 59%; }
 #catalog [data-card="p46-vanilla"] { --photo-focus: 50% 53%; }
 #catalog [data-card="p46-coffee"] { --photo-focus: 50% 55%; }
-#catalog [data-card="p61"] { --photo-focus: 50% 78%; }
-#catalog [data-card="p57"] { --photo-focus: 50% 53%; }
-#catalog [data-card="p55"] { --photo-focus: 50% 54%; }
-#catalog [data-card="p52"] { --photo-focus: 50% 60%; }
-#catalog [data-card="p48"] { --photo-focus: 50% 72%; }
 #catalog [data-card="p27"] { --photo-focus: 20% center; }
 
 #catalog [data-card="p37-blueberry"] { --photo-focus: 50% 55%; }
+
+/* Keep the full silhouette of the taller desserts in the card. */
+#catalog #grid[data-category="dessert"] .ph.catalog-photo { aspect-ratio: 5 / 4; }
+#catalog [data-card="p59"] { --photo-focus: 50% 62%; }
+#catalog [data-card="p58"] { --photo-focus: 50% 65%; }
+#catalog [data-card="p60"] { --photo-focus: 50% 68%; }
+#catalog [data-card="p54"] { --photo-focus: 50% 54%; }
+#catalog #grid .card[data-card="p61"] .ph.catalog-photo img {
+  inset: 50% auto auto 50%;
+  width: 80%;
+  height: 125%;
+  object-position: center 85%;
+  transform: translate(-50%, -50%) rotate(-90deg);
+}
+#catalog [data-card="p55"] { --photo-focus: 50% 54%; }
+#catalog [data-card="p51"] { --photo-focus: 50% 56%; }
+#catalog [data-card="p50"] { --photo-focus: 50% 57%; }
+#catalog [data-card="p48"] { --photo-focus: 50% 65%; }
+#catalog [data-card="p52"] { --photo-focus: 50% 64%; }
+#catalog [data-card="p48-blueberry"] {
+  --photo-focus: 50% 58%;
+  --photo-transform: scale(1.35);
+  --photo-origin: 50% 62%;
+}
+
+#catalogViewer .viewer-options.has-many-views {
+  flex-wrap: wrap;
+  max-width: 100%;
+  border-radius: 12px;
+}
+#catalogViewer .viewer-options.has-many-views button { padding: 6px 9px; }
 
 /* Preserve the counter crop and limit enlargement on wide viewports. */
 #about .story-portrait { overflow: hidden; }

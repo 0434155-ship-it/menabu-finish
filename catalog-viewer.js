@@ -9,8 +9,8 @@
   const options = document.getElementById('viewOptions');
   const closeButton = document.getElementById('closeCatalogViewer');
   const status = document.getElementById('viewStatus');
-  const controls = [...options.querySelectorAll('button')];
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let controls = [];
   let trigger, images, productName, active = 0, generation = 0, animation;
 
   function showPhoto(index) {
@@ -61,11 +61,18 @@
     trigger = button;
     productName = product.n;
     caption.textContent = productName;
-    options.hidden = images.length < 2;
-    controls.forEach((control, i) => {
-      control.hidden = i >= images.length;
-      if (!control.hidden) control.textContent = viewLabel(images[i], i);
+    controls = images.map((path, i) => {
+      const control = document.createElement('button');
+      control.type = 'button';
+      control.textContent = viewLabel(path, i);
+      control.addEventListener('click', () => {
+        if (i !== active) showPhoto(i);
+      });
+      return control;
     });
+    options.replaceChildren(...controls);
+    options.hidden = controls.length < 2;
+    options.classList.toggle('has-many-views', controls.length > 2);
     const tile = button.closest('.catalog-media')?.querySelector('img');
     const ratio = tile?.naturalHeight ? tile.naturalWidth / tile.naturalHeight : 1.4;
     viewer.style.setProperty('--photo-ratio', String(ratio));
@@ -93,9 +100,6 @@
   }
   grid.addEventListener('pointerover', preload);
   grid.addEventListener('focusin', preload);
-  controls.forEach((button, i) => button.addEventListener('click', () => {
-    if (i !== active) showPhoto(i);
-  }));
   closeButton.addEventListener('click', () => viewer.close());
   viewer.addEventListener('click', event => {
     if (event.target !== viewer) return;

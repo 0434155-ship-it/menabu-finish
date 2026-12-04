@@ -306,10 +306,13 @@ window.CATALOG_VIEWS = {
   ],
   "p48": [
     [
-      "muka/catalog/38-1.webp"
+      "muka/catalog/desserts/strawberry-tart.jpg",
+      "muka/catalog/desserts/strawberry-tart-cut.png",
+      "muka/catalog/desserts/strawberry-tart-detail.jpg"
     ],
     [
-      "muka/product/103.webp"
+      "muka/catalog/desserts/blueberry-tart.jpg",
+      "muka/catalog/desserts/blueberry-tart-cut.jpg"
     ]
   ],
   "p49": [
@@ -324,14 +327,17 @@ window.CATALOG_VIEWS = {
   ],
   "p50": [
     [
-      "muka/catalog/37-4.webp",
-      "muka/catalog/37-3.webp"
+      "muka/catalog/desserts/raspberry-cheesecake.png",
+      "muka/catalog/desserts/raspberry-cheesecake-cut.png",
+      "muka/catalog/desserts/raspberry-cheesecake-cut-close.jpg",
+      "muka/catalog/desserts/raspberry-cheesecake-detail.png"
     ]
   ],
   "p51": [
     [
-      "muka/catalog/37-2.webp",
-      "muka/catalog/37-1.webp"
+      "muka/catalog/desserts/snickers.jpg",
+      "muka/catalog/desserts/snickers-cut.png",
+      "muka/catalog/desserts/snickers-detail.jpg"
     ]
   ],
   "p52": [
@@ -342,48 +348,49 @@ window.CATALOG_VIEWS = {
   ],
   "p53": [
     [
-      "muka/catalog/medovik-blue-studio.webp"
+      "muka/catalog/desserts/medovik.jpg"
     ]
   ],
   "p54": [
     [
-      "muka/catalog/lemon-cake-studio.webp"
+      "muka/catalog/33-1.webp"
     ]
   ],
   "p55": [
     [
-      "muka/catalog/36-1.webp"
+      "muka/catalog/desserts/chocolate-cookie.jpg"
     ]
   ],
   "p56": [
     [
-      "muka/catalog/cranberry-cookie-blue-studio.webp"
+      "muka/catalog/desserts/cranberry-cookie.jpg",
+      "muka/catalog/desserts/cranberry-cookie-cut.jpg"
     ]
   ],
   "p57": [
     [
-      "muka/catalog/mint-spinach-cookie-blue-studio.webp",
+      "muka/catalog/desserts/mint-spinach-cookie.png",
       "muka/product/078.webp"
     ]
   ],
   "p58": [
     [
-      "muka/catalog/eskimo-studio.webp"
+      "muka/catalog/desserts/eskimo.jpg"
     ]
   ],
   "p59": [
     [
-      "muka/catalog/cake-pop-studio.webp"
+      "muka/catalog/desserts/cake-pop.jpg"
     ]
   ],
   "p60": [
     [
-      "muka/catalog/chocolate-lips-studio.webp"
+      "muka/catalog/desserts/chocolate-lips.jpg"
     ]
   ],
   "p61": [
     [
-      "muka/catalog/toffee-blue-studio.webp"
+      "muka/catalog/desserts/toffee.jpg"
     ]
   ],
   "p62": [

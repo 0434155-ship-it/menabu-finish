@@ -133,9 +133,15 @@ function viewLabel(path, index) {
     'muka/catalog/11-1.webp': 'В разрезе',
     'muka/catalog/11-2.webp': 'В разрезе',
     'muka/november/blueberry.webp': 'В разрезе',
-    'muka/catalog/blueberry-whole.webp': 'Целый куб'
+    'muka/catalog/blueberry-whole.webp': 'Целый куб',
+    'muka/catalog/desserts/raspberry-cheesecake-cut-close.jpg': 'Разрез крупно',
+    'muka/catalog/desserts/raspberry-cheesecake-detail.png': 'Крупный план',
+    'muka/catalog/desserts/snickers-detail.jpg': 'Крупный план',
+    'muka/catalog/desserts/strawberry-tart-detail.jpg': 'Крупный план'
   };
-  return labels[path] || (index === 0 ? 'Основной кадр' : 'В разрезе');
+  if (labels[path]) return labels[path];
+  if (index !== 0) return 'В разрезе';
+  return path.startsWith('muka/catalog/desserts/') ? 'Целиком' : 'Основной кадр';
 }
 
 function cardImage(path, name) {
@@ -173,7 +179,9 @@ function card(p){
 }
 function renderGrid(){
   if (cartOnly) return;
-  $('#grid').innerHTML=P.filter(p=>p.c===cat).map(card).join('');
+  const grid = $('#grid');
+  grid.dataset.category = cat;
+  grid.innerHTML = P.filter(product => product.c === cat).map(card).join('');
 }
 function renderBan(swap){
   const c=CATS.find(x=>x.id===cat),b=$('#catban');
