@@ -502,6 +502,34 @@ window.CATALOG_VIEWS = {
       "muka/catalog/17-4.webp"
     ]
   ],
+  "annual-snowman": [
+    [
+      "muka/catalog/annual/snowman-2.jpg",
+      "muka/catalog/annual/snowman-1.jpg",
+      "muka/catalog/annual/snowman-3.jpg",
+      "muka/catalog/annual/snowman-4.jpg"
+    ]
+  ],
+  "annual-sheep": [
+    [
+      "muka/catalog/annual/sheep-3.jpg",
+      "muka/catalog/annual/sheep-2.jpg",
+      "muka/catalog/annual/sheep-1.jpg"
+    ]
+  ],
+  "annual-tiramisu": [
+    [
+      "muka/catalog/annual/tiramisu-1.png",
+      "muka/catalog/annual/tiramisu-pair-1.jpg",
+      "muka/catalog/annual/tiramisu-pair-2.jpg",
+      "muka/catalog/annual/tiramisu-2.png",
+      "muka/catalog/annual/tiramisu-3.png",
+      "muka/catalog/annual/tiramisu-4.png",
+      "muka/catalog/annual/tiramisu-5.png",
+      "muka/catalog/annual/tiramisu-6.png",
+      "muka/catalog/annual/tiramisu-7.png"
+    ]
+  ],
   "set-eclairs": [["img/2093_1.jpg"]],
   "set-spheres": [["muka/catalog/sphere-gift-dark.jpg"]],
   "set-shell-desserts": [["muka/catalog/shell-desserts-ribbon.jpg"]],

@@ -389,12 +389,6 @@
   --photo-origin: 50% 62%;
 }
 
-#catalogViewer .viewer-options.has-many-views {
-  flex-wrap: wrap;
-  max-width: 100%;
-  border-radius: 12px;
-}
-#catalogViewer .viewer-options.has-many-views button { padding: 6px 9px; }
 
 /* Preserve the counter crop and limit enlargement on wide viewports. */
 #about .story-portrait { overflow: hidden; }
@@ -600,4 +594,11 @@
   #wholesale .trade-why {
     grid-template-areas: "title" "points" "photo";
   }
+}
+
+#catalog #grid[data-category="annual"] .ph.catalog-photo { aspect-ratio: 5 / 4; }
+#catalog #grid[data-category="annual"] [data-card="annual-snowman"] { --photo-focus: 50% 50%; }
+#catalog #grid[data-category="annual"] [data-card="annual-sheep"] { --photo-focus: 50% 57%; }
+@media (min-width: 1001px) {
+  #catalog #grid[data-category="annual"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }

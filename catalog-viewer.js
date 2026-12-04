@@ -9,9 +9,8 @@
   const options = document.getElementById('viewOptions');
   const closeButton = document.getElementById('closeCatalogViewer');
   const status = document.getElementById('viewStatus');
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   let controls = [];
-  let trigger, images, productName, active = 0, generation = 0, animation;
+  let trigger, images, productName, active = 0, generation = 0;
 
   function showPhoto(index) {
     const request = ++generation;
@@ -19,24 +18,15 @@
     controls.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
     const description = viewLabel(images[index], index);
     status.textContent = '';
-    animation?.cancel();
     photo.style.visibility = 'hidden';
     message.hidden = true;
     const source = mnbMedia(images[index]);
     const loader = new Image();
     loader.onload = () => {
       if (request !== generation || !viewer.open) return;
-      viewer.style.setProperty('--photo-ratio', String(loader.naturalWidth / loader.naturalHeight));
       photo.alt = productName + ' — ' + description.toLowerCase();
       photo.src = source;
       photo.style.visibility = 'visible';
-      if (!reduced.matches && photo.animate) {
-        animation = photo.animate([
-          { transform: 'scale(.84)', filter: 'brightness(0)', offset: 0 },
-          { transform: 'scale(.91)', filter: 'brightness(.22)', offset: .29 },
-          { transform: 'scale(1)', filter: 'brightness(1)', offset: 1 }
-        ], { duration: 1150, easing: 'cubic-bezier(.22,.67,.25,1)' });
-      }
       status.textContent = description;
     };
     loader.onerror = () => {
@@ -61,10 +51,14 @@
     trigger = button;
     productName = product.n;
     caption.textContent = productName;
+    const annual = product.c === 'annual';
+    const numbered = annual || images.length > 4;
     controls = images.map((path, i) => {
       const control = document.createElement('button');
+      const label = viewLabel(path, i);
       control.type = 'button';
-      control.textContent = viewLabel(path, i);
+      control.textContent = numbered ? String(i + 1) : label;
+      if (numbered) control.setAttribute('aria-label', annual ? label : `Фото ${i + 1}: ${label}`);
       control.addEventListener('click', () => {
         if (i !== active) showPhoto(i);
       });
@@ -72,10 +66,7 @@
     });
     options.replaceChildren(...controls);
     options.hidden = controls.length < 2;
-    options.classList.toggle('has-many-views', controls.length > 2);
-    const tile = button.closest('.catalog-media')?.querySelector('img');
-    const ratio = tile?.naturalHeight ? tile.naturalWidth / tile.naturalHeight : 1.4;
-    viewer.style.setProperty('--photo-ratio', String(ratio));
+    options.classList.toggle('has-numbered-views', numbered);
     document.documentElement.classList.add('catalog-viewing');
     viewer.showModal();
     closeButton.focus({ preventScroll: true });
@@ -101,13 +92,6 @@
   grid.addEventListener('pointerover', preload);
   grid.addEventListener('focusin', preload);
   closeButton.addEventListener('click', () => viewer.close());
-  viewer.addEventListener('click', event => {
-    if (event.target !== viewer) return;
-    const rect = viewer.getBoundingClientRect();
-    if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) {
-      viewer.close();
-    }
-  });
   viewer.addEventListener('keydown', event => {
     if (images.length > 1 && ['ArrowRight','ArrowLeft'].includes(event.key)) {
       event.preventDefault();
@@ -118,7 +102,6 @@
   viewer.addEventListener('close', () => {
     if (viewer.open) return;
     generation++;
-    animation?.cancel();
     photo.style.visibility = 'hidden';
     photo.removeAttribute('src');
     message.hidden = true;

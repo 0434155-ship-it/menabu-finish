@@ -8,6 +8,7 @@ const CATS=[
  {id:'baking',name:'Выпечка',icon:'i-loaf',img:'1992_1',kick:'булочки, пирожки и бублики'},
  {id:'canele',name:'Канеле',icon:'i-canele',img:'1645_2',kick:'бордоская классика'},
  {id:'dessert',name:'Десерты',icon:'i-cake',img:'1727_1',kick:'обновляем витрину каждый сезон'},
+ {id:'annual',name:'Только раз в году',icon:'i-cake',img:'1727_1',kick:'сезонные десерты'},
  {id:'cakes',name:'Торты',icon:'i-cake',img:'1009_1',kick:'целиком или по частям'},
  {id:'sand',name:'Сэндвичи',icon:'i-sandwich',img:'1012_4c',kick:'на нашем хлебе и круассанах'},
  {id:'sets',name:'Наборы',icon:'i-cake',img:'2093_1',kick:'подарки с вниманием к деталям'},
@@ -122,6 +123,7 @@ function productViews(id, index) {
 }
 
 function viewLabel(path, index) {
+  if (path.startsWith('muka/catalog/annual/')) return 'Фото ' + (index + 1);
   const labels = {
     'muka/catalog/dragon-roll.webp': 'Целиком',
     'muka/catalog/dragon-roll-detail.webp': 'Крупный план',
@@ -158,24 +160,28 @@ function card(p){
   const icon=p.icon||CATS.find(c=>c.id===p.c).icon;
   const tag=p.tag?`<span class="tag ${p.tag==='Хит'?'hot':''}">${p.tag}</span>`:'';
   const vars=p.v.length>1?`<div class="vars">${p.v.map((x,i)=>`<button type="button" class="var" data-p="${p.id}" data-i="${i}" aria-pressed="${i===vi}">${esc(x.l)}</button>`).join('')}</div>`:'';
-  const unit=p.v.length===1?`<small>${esc(vr.unit || vr.l)}</small>`:'';
+  const unitLabel = vr.unit || vr.l;
+  const unit = p.v.length === 1 && unitLabel ? `<small>${esc(unitLabel)}</small>` : '';
   const priced = Number.isFinite(vr.p);
   const priceLabel = priced ? rub(vr.p) : 'Цена по запросу';
   const ctl=q?`<span class="stepper"><button type="button" data-dec="${p.id}" aria-label="Меньше">−</button><span>${q}</span><button type="button" data-inc="${p.id}" aria-label="Больше">+</button></span>`
            :`<button type="button" class="add" data-add="${p.id}">${p.c === 'exclusive' ? 'Предзаказать' : 'В корзину'}</button>`;
   const inquiry = `<a class="price-inquiry" href="tel:+79852270561">${p.c === 'exclusive' ? 'Уточнить предзаказ' : 'Уточнить цену'}</a>`;
   const media = productViews(p.id, vi);
+  const seasonal = p.c === 'annual';
   const detail = media.length > 1;
   const primary = media[0];
   const thumbnail = p.id === 'set-basket' && primary === 'muka/catalog/gift-basket-dark.jpg'
     ? 'muka/catalog/gift-basket-4x3.jpg' : primary;
-  const hint = detail ? `<button type="button" class="photo-hint" data-photo="${p.id}" data-photo-index="1" aria-haspopup="dialog">${esc(viewLabel(media[1], 1))}</button>` : '';
+  const hint = detail ? `<button type="button" class="photo-hint" data-photo="${p.id}" data-photo-index="1" aria-haspopup="dialog">${esc(seasonal ? 'Ещё фото' : viewLabel(media[1], 1))}</button>` : '';
   const ph = primary ? `<button type="button" class="ph has-img catalog-photo" data-photo="${p.id}" data-photo-index="0" aria-haspopup="dialog" aria-label="Увеличить фото — ${esc(p.n)}">${tag}${cardImage(thumbnail, p.n)}</button>` : `<div class="ph">${tag}<svg aria-hidden="true"><use href="#${icon}"/></svg></div>`;
   const ingredients = vr.ingredients || p.ingredients;
-  const composition = `<details class="product-ingredients"><summary>${p.c==='sets'?'Наполнение':'Состав'}</summary><p>${esc(ingredients)}</p></details>`;
+  const description = p.d ? `<p class="desc">${esc(p.d)}</p>` : '';
+  const composition = ingredients ? `<details class="product-ingredients"><summary>${p.c==='sets'?'Наполнение':'Состав'}</summary><p>${esc(ingredients)}</p></details>` : '';
+  const purchase = seasonal && !priced ? '' : `<div class="buy"><span class="price">${priceLabel}${unit}</span>${priced ? ctl : inquiry}</div>`;
   return `<article class="card${p.c==='sets'?' set-card':''}" data-card="${p.id}"><div class="catalog-media">${ph}${hint}</div>
-  <h3>${esc(p.n)}</h3><p class="desc">${esc(p.d)}</p>${composition}${p.min?`<p class="note-min">Заказ от ${p.min} шт.</p>`:''}${vars}
-  <div class="buy"><span class="price">${priceLabel}${unit}</span>${priced ? ctl : inquiry}</div></article>`;
+  <h3>${esc(p.n)}</h3>${description}${composition}${p.min?`<p class="note-min">Заказ от ${p.min} шт.</p>`:''}${vars}
+  ${purchase}</article>`;
 }
 function renderGrid(){
   if (cartOnly) return;
