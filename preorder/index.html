@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="preorder.css?v=holiday-original-photo-1">
   <style>
     .hp-page [data-panettone-weight][hidden], .hp-page [data-panettone-fixed][hidden] { display:none; }
+    .hp-page .hp-product-visual .hp-product-image { aspect-ratio:4 / 3; background:#e8e0d4; }
     @container (min-width:540px) {
       .hp-page .hp-product-form .hp-fields.hp-panettone-fields:has([data-panettone-weight]:not([hidden])) {
         grid-template-columns:minmax(0,.68fr) minmax(0,.72fr) minmax(0,1.2fr);
@@ -57,9 +58,10 @@
           <button type="button" id="hp-tab-stollens" role="tab" aria-controls="hp-category-stollens" aria-selected="false" tabindex="-1">Штоллены</button>
         </div>
         <section class="hp-product-group" id="hp-category-fruitcake" data-category="fruitcake" aria-label="Фруткейк">
-          <div class="hp-product-visual">
-            <figure class="hp-product-image hp-product-portrait" data-photo="foodcake"><div class="hp-image-window hp-image-fruit"><img src="photos/fruitcake-cut.jpg" loading="lazy" alt="Фруткейк «Щелкунчик»"></div></figure>
-            <figure class="hp-product-image hp-product-portrait" data-photo="foodcake" hidden><div class="hp-image-window hp-image-fruit-whole"><img src="photos/fruitcake-whole.jpg" loading="lazy" alt="Фруткейк с рисунком Юлии"></div></figure>
+          <div class="hp-product-visual" role="group" aria-label="Фотографии фруткейка">
+            <figure class="hp-product-image" data-photo="foodcake" data-view="В упаковке"><img src="photos/holiday-fruitcake-packed.webp" loading="lazy" alt="Фруткейк «Щелкунчик» в подарочной упаковке с ручками"></figure>
+            <figure class="hp-product-image" data-photo="foodcake" data-view="Целиком" hidden><img src="photos/holiday-fruitcake-whole.webp" loading="lazy" alt="Фруткейк «Щелкунчик» целиком, с рисунком Юлии"></figure>
+            <figure class="hp-product-image" data-photo="foodcake" data-view="В разрезе" hidden><img src="photos/holiday-fruitcake-cut.webp" loading="lazy" alt="Фруткейк «Щелкунчик» с фруктами и орехами в разрезе"></figure>
             <div class="hp-carousel-controls" hidden>
               <span aria-live="polite" data-carousel-caption></span>
               <div class="hp-gallery-nav">
@@ -94,13 +96,12 @@
           </div>
         </section>
         <section class="hp-product-group" id="hp-category-panettones" data-category="panettones" aria-label="Панеттоне">
-          <div class="hp-product-visual">
-            <figure class="hp-product-image hp-product-portrait" data-photo="panettone"><div class="hp-image-window hp-image-chocolate"><img src="photos/panettone-chocolate.jpg" loading="lazy" alt="Три шоколада, цукаты"></div></figure>
-            <figure class="hp-product-image hp-product-portrait" data-photo="panettone" hidden>
-              <div class="hp-image-window hp-image-crumb-full"><img src="../muka/preorder/panettone-hands.webp" loading="lazy" alt="Панеттоне в разрезе"></div>
+          <div class="hp-product-visual" role="group" aria-label="Фотографии панеттоне">
+            <figure class="hp-product-image" data-photo="panettone" data-view="Целиком"><img src="photos/holiday-panettone-chocolate.webp" loading="lazy" alt="Панеттоне «Три шоколада, цукаты» целиком"></figure>
+            <figure class="hp-product-image hp-product-portrait" data-photo="panettone" data-view="В разрезе" hidden>
+              <div class="hp-image-window hp-image-crumb-full"><img src="../muka/preorder/panettone-hands.webp" loading="lazy" alt="Панеттоне «Три шоколада, цукаты» в разрезе"></div>
             </figure>
-            <figure class="hp-product-image hp-product-portrait" data-photo="panettone-blueberry"><div class="hp-image-window hp-image-blueberry"><img src="photos/panettone-blueberry.jpg" loading="lazy" alt="Черника-свити"></div></figure>
-            <figure class="hp-product-image hp-panettone-landscape hp-panettone-pair" data-photo="panettone-blueberry" hidden><img src="../muka/preorder/panettone-types.webp" loading="lazy" alt="Панеттоне с разными начинками в разрезе"></figure>
+            <figure class="hp-product-image" data-photo="panettone-blueberry" data-view="Целиком" hidden><img src="photos/holiday-panettone-blueberry.webp" loading="lazy" alt="Панеттоне «Черника-свити» целиком"></figure>
             <div class="hp-carousel-controls" hidden>
               <span aria-live="polite" data-carousel-caption></span>
               <div class="hp-gallery-nav">
@@ -147,11 +148,12 @@
           </div>
         </section>
         <section class="hp-product-group" id="hp-category-stollens" data-category="stollens" aria-label="Штоллены">
-          <div class="hp-product-visual">
-            <figure class="hp-product-image" data-photo="stollen"><img src="../muka/preorder/stollen-table.webp" width="1450" height="967" loading="lazy" alt="Классический штоллен на еловых ветках"></figure>
-            <figure class="hp-product-image " data-photo="stollen" hidden><img src="photos/stollen-slices.webp" loading="lazy" alt="Штоллен в разрезе"></figure>
-            <figure class="hp-product-image" data-photo="stollen-no-raisins"><img src="photos/stollen-whole.webp" width="1100" height="733" loading="lazy" alt="Штоллен без изюма"></figure>
-            <figure class="hp-product-image " data-photo="stollen-no-raisins" hidden><img src="photos/pickup-slices.webp" loading="lazy" alt="Праздничные штоллены в разрезе"></figure>
+          <div class="hp-product-visual" role="group" aria-label="Фотографии штолленов">
+            <figure class="hp-product-image" data-photo="stollen" data-view="В упаковке"><img src="photos/holiday-stollen-packed.webp" loading="lazy" alt="Штоллен в красной упаковке с фирменной наклейкой «С Новым годом!»"></figure>
+            <figure class="hp-product-image" data-photo="stollen" data-view="Целиком" hidden><img src="../muka/preorder/archive-stollen-whole.webp" loading="lazy" alt="Классический штоллен целиком на еловых ветках"></figure>
+            <figure class="hp-product-image" data-photo="stollen" data-view="В разрезе" hidden><img src="photos/holiday-stollen-classic-cut.webp" loading="lazy" alt="Классический штоллен в разрезе"></figure>
+            <figure class="hp-product-image" data-photo="stollen-no-raisins" data-view="В упаковке" hidden><img src="photos/holiday-stollen-packed.webp" loading="lazy" alt="Штоллен в красной упаковке с фирменной наклейкой «С Новым годом!»"></figure>
+            <figure class="hp-product-image" data-photo="stollen-no-raisins" data-view="В разрезе" hidden><img src="photos/holiday-stollen-no-raisins-cut.webp" loading="lazy" alt="Штоллен без изюма в разрезе"></figure>
             <div class="hp-carousel-controls" hidden>
               <span aria-live="polite" data-carousel-caption></span>
               <div class="hp-gallery-nav">
@@ -209,7 +211,7 @@
           </ul>
         </div>
         <figure class="hp-pickup-photo-wrap">
-          <img class="hp-pickup-image" src="../muka/preorder/stollen-table.webp" width="1450" height="967" loading="lazy" alt="Штоллен пекарни и ломтики на еловых ветках">
+          <img class="hp-pickup-image" src="photos/holiday-panettone-whole.webp" width="1200" height="900" loading="lazy" alt="Панеттоне пекарни в бумажной форме на праздничном фоне">
         </figure>
       </div>
       <div class="hp-snowfall" aria-hidden="true"><span style="--x:2%;--delay:-0s;--duration:8s;--size:1.5px;--drift:-12px"></span><span style="--x:39%;--delay:-0.347s;--duration:13s;--size:2px;--drift:27px"></span><span style="--x:76%;--delay:-0.694s;--duration:18s;--size:2.5px;--drift:-30px"></span><span style="--x:13%;--delay:-1.041s;--duration:11s;--size:3px;--drift:41px"></span><span style="--x:50%;--delay:-1.388s;--duration:16s;--size:3.5px;--drift:-22px"></span><span style="--x:87%;--delay:-1.735s;--duration:9s;--size:1.5px;--drift:55px"></span><span style="--x:24%;--delay:-2.082s;--duration:14s;--size:2px;--drift:-14px"></span><span style="--x:61%;--delay:-2.429s;--duration:19s;--size:2.5px;--drift:33px"></span><span style="--x:98%;--delay:-2.776s;--duration:12s;--size:3px;--drift:-32px"></span><span style="--x:35%;--delay:-3.123s;--duration:17s;--size:3.5px;--drift:47px"></span><span style="--x:72%;--delay:-3.47s;--duration:10s;--size:1.5px;--drift:-24px"></span><span style="--x:9%;--delay:-3.817s;--duration:15s;--size:2px;--drift:25px"></span><span style="--x:46%;--delay:-4.164s;--duration:8s;--size:2.5px;--drift:-16px"></span><span style="--x:83%;--delay:-4.511s;--duration:13s;--size:3px;--drift:39px"></span><span style="--x:20%;--delay:-4.858s;--duration:18s;--size:3.5px;--drift:-34px"></span><span style="--x:57%;--delay:-5.205s;--duration:11s;--size:1.5px;--drift:53px"></span><span style="--x:94%;--delay:-5.552s;--duration:16s;--size:2px;--drift:-26px"></span><span style="--x:31%;--delay:-5.899s;--duration:9s;--size:2.5px;--drift:31px"></span><span style="--x:68%;--delay:-6.246s;--duration:14s;--size:3px;--drift:-18px"></span><span style="--x:5%;--delay:-6.593s;--duration:19s;--size:3.5px;--drift:45px"></span><span style="--x:42%;--delay:-6.94s;--duration:12s;--size:1.5px;--drift:-36px"></span><span style="--x:79%;--delay:-7.287s;--duration:17s;--size:2px;--drift:23px"></span><span style="--x:16%;--delay:-7.634s;--duration:10s;--size:2.5px;--drift:-28px"></span><span style="--x:53%;--delay:-7.981s;--duration:15s;--size:3px;--drift:37px"></span><span style="--x:90%;--delay:-8.328s;--duration:8s;--size:3.5px;--drift:-20px"></span><span style="--x:27%;--delay:-8.675s;--duration:13s;--size:1.5px;--drift:51px"></span><span style="--x:64%;--delay:-9.022s;--duration:18s;--size:2px;--drift:-12px"></span></div>
@@ -233,6 +235,6 @@
 </aside>
 <script src="../retail-catalog.js?v=full-catalog-3" defer></script>
 <script src="../classic.js?v=finish-pickup-2" defer></script>
-<script src="preorder.js?v=holiday-pickup-dates-2" defer></script>
+<script src="preorder.js?v=holiday-photo-views-1" defer></script>
 </body>
 </html>

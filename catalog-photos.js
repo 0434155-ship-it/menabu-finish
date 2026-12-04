@@ -132,7 +132,7 @@ window.CATALOG_VIEWS = {
   ],
   "p23": [
     [
-      "muka/november/croissant.webp",
+      "muka/catalog/croissant-classic-crisp.webp",
       "muka/november/croissant-cut.webp"
     ]
   ],
@@ -390,7 +390,7 @@ window.CATALOG_VIEWS = {
   ],
   "p61": [
     [
-      "muka/catalog/desserts/toffee.jpg"
+      "muka/catalog/desserts/toffee-white-plate.webp"
     ]
   ],
   "p62": [
@@ -505,34 +505,24 @@ window.CATALOG_VIEWS = {
   "annual-snowman": [
     [
       "muka/catalog/annual/snowman-2.jpg",
-      "muka/catalog/annual/snowman-1.jpg",
-      "muka/catalog/annual/snowman-3.jpg",
-      "muka/catalog/annual/snowman-4.jpg"
+      "muka/catalog/annual/snowman-1.jpg"
     ]
   ],
   "annual-sheep": [
     [
       "muka/catalog/annual/sheep-3.jpg",
-      "muka/catalog/annual/sheep-2.jpg",
       "muka/catalog/annual/sheep-1.jpg"
     ]
   ],
   "annual-tiramisu": [
     [
       "muka/catalog/annual/tiramisu-1.png",
-      "muka/catalog/annual/tiramisu-pair-1.jpg",
-      "muka/catalog/annual/tiramisu-pair-2.jpg",
-      "muka/catalog/annual/tiramisu-2.png",
-      "muka/catalog/annual/tiramisu-3.png",
-      "muka/catalog/annual/tiramisu-4.png",
-      "muka/catalog/annual/tiramisu-5.png",
-      "muka/catalog/annual/tiramisu-6.png",
-      "muka/catalog/annual/tiramisu-7.png"
+      "muka/catalog/annual/tiramisu-pair-1.jpg"
     ]
   ],
-  "set-eclairs": [["muka/catalog/sets/eclairs.png", "muka/catalog/sets/eclairs-detail.png"]],
-  "set-spheres": [["muka/catalog/sets/spheres.png", "muka/catalog/sets/spheres-handle.png", "muka/catalog/sets/spheres-detail.png"]],
-  "set-shell-desserts": [["muka/catalog/sets/shell-desserts.png", "muka/catalog/sets/shell-desserts-detail.png"]],
-  "set-nuts": [["muka/catalog/sets/nuts.png", "muka/catalog/sets/nuts-detail.png"]],
-  "set-basket": [["muka/catalog/gift-basket-dark.jpg"]]
+  "set-eclairs": [["muka/catalog/sets/eclairs.png", "muka/catalog/sets/eclairs-angle.png"]],
+  "set-spheres": [["muka/catalog/sets/spheres.png", "muka/catalog/sets/spheres-handle.png"]],
+  "set-shell-desserts": [["muka/catalog/sets/shell-desserts.png", "muka/catalog/sets/shell-desserts-close.jpg"]],
+  "set-nuts": [["muka/catalog/sets/nuts.png"]],
+  "set-basket": [["muka/catalog/sets/bread-basket-light.webp"]]
 };

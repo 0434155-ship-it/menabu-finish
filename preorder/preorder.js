@@ -70,13 +70,18 @@
     const id = product(group).id;
     const figures = [...group.querySelectorAll('[data-photo]')];
     const matching = figures.filter(figure => figure.dataset.photo === id);
-    const current = matching.findIndex(figure => !figure.hidden);
-    const index = (Math.max(current, 0) + offset + matching.length) % matching.length;
-    figures.forEach(figure => figure.hidden = figure !== matching[index]);
     const controls = group.querySelector('.hp-carousel-controls');
     controls.hidden = matching.length < 2;
+    if (!matching.length) {
+      figures.forEach(figure => figure.hidden = true);
+      return;
+    }
+    const current = matching.findIndex(figure => !figure.hidden);
+    const index = (Math.max(current, 0) + offset + matching.length) % matching.length;
+    const photo = matching[index];
+    figures.forEach(figure => figure.hidden = figure !== photo);
     controls.querySelector('[data-carousel-caption]').textContent =
-      matching[index].querySelector('img').alt + ' · ' + (index + 1) + '/' + matching.length;
+      (photo.dataset.view || photo.querySelector('img').alt) + ' · ' + (index + 1) + '/' + matching.length;
   }
 
   function updateProduct(group) {
@@ -112,6 +117,12 @@
 
     group.querySelectorAll('[data-step]').forEach(button => {
       button.addEventListener('click', () => showPhoto(group, Number(button.dataset.step)));
+    });
+    group.querySelector('.hp-gallery-nav').addEventListener('keydown', event => {
+      const step = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
+      if (!step) return;
+      event.preventDefault();
+      showPhoto(group, step);
     });
     form.querySelectorAll('[data-quantity-step]').forEach(button => {
       button.addEventListener('click', () => {
