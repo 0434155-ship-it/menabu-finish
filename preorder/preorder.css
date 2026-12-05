@@ -622,6 +622,19 @@ header .hp-season-banner .order-inner { min-height: 40px; padding-block: 5px; }
   color:var(--soft);
   font-size:.86rem;
 }
+.hp-page .hp-story-photo--framed {
+  padding:clamp(7px,1.05vw,13px);
+  border:1px solid var(--story-edge);
+  background:linear-gradient(145deg,#fffaf0 0%,#f0f1e7 100%);
+  box-shadow:0 12px 24px -19px #3a392876;
+}
+.hp-page .hp-story-photo--framed img {
+  border:1px solid #cec2ab;
+  object-fit:contain;
+}
+.hp-page .hp-story-photo--framed figcaption {
+  padding-inline:2px;
+}
 .hp-page .hp-story-order-link {
   display:table;
   margin:clamp(28px,5vw,62px) auto 0;

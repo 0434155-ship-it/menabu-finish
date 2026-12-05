@@ -16,7 +16,7 @@ const CATS=[
 ].filter(category => RETAIL_PRODUCTS.some(product => product.c === category.id));
 const P = RETAIL_PRODUCTS;
 const HOLIDAY_PICKUP_START = '2026-12-25';
-const HOLIDAY_PICKUP_END = '2027-01-30';
+const HOLIDAY_PICKUP_END = '2027-01-10';
 const moscowDay = new Intl.DateTimeFormat('sv-SE', {timeZone:'Europe/Moscow'});
 const pickupDayLabel = new Intl.DateTimeFormat('ru-RU', {day:'numeric', month:'long', year:'numeric', timeZone:'UTC'});
 

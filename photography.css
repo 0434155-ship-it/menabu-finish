@@ -314,6 +314,7 @@
   transform: var(--photo-transform);
 }
 
+#catalog [data-card="p61"] { --photo-focus: 50% 62%; }
 #catalog [data-card="dragon-roll"] { --photo-focus: 50% 19%; }
 #catalog [data-card="p32"] .ph.catalog-photo img {
   --photo-fit: fill;

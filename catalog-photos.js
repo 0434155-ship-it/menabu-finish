@@ -390,7 +390,7 @@ window.CATALOG_VIEWS = {
   ],
   "p61": [
     [
-      "muka/catalog/desserts/toffee-white-plate.webp"
+      "muka/catalog/desserts/toffee.jpg"
     ]
   ],
   "p62": [
@@ -524,5 +524,5 @@ window.CATALOG_VIEWS = {
   "set-spheres": [["muka/catalog/sets/spheres.png", "muka/catalog/sets/spheres-handle.png"]],
   "set-shell-desserts": [["muka/catalog/sets/shell-desserts.png", "muka/catalog/sets/shell-desserts-close.jpg"]],
   "set-nuts": [["muka/catalog/sets/nuts.png"]],
-  "set-basket": [["muka/catalog/sets/bread-basket-light.webp"]]
+  "set-basket": [["muka/catalog/sets/bread-basket-branded.webp"]]
 };
