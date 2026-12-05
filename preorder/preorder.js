@@ -30,7 +30,10 @@
       const active = index === position;
       tab.setAttribute('aria-selected', String(active));
       tab.tabIndex = active ? 0 : -1;
-      groups[position].hidden = !active;
+      const group = groups[position];
+      const video = group.querySelector('video');
+      if (!active && video && !video.paused) video.pause();
+      group.hidden = !active;
     });
   }
 
