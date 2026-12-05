@@ -504,24 +504,21 @@ window.CATALOG_VIEWS = {
   ],
   "annual-snowman": [
     [
-      "muka/catalog/annual/snowman-2.jpg",
-      "muka/catalog/annual/snowman-1.jpg"
+      "muka/catalog/annual/snowman-2.jpg"
     ]
   ],
   "annual-sheep": [
     [
-      "muka/catalog/annual/sheep-3.jpg",
-      "muka/catalog/annual/sheep-1.jpg"
+      "muka/catalog/annual/sheep-3.jpg"
     ]
   ],
   "annual-tiramisu": [
     [
-      "muka/catalog/annual/tiramisu-1.png",
-      "muka/catalog/annual/tiramisu-pair-1.jpg"
+      "muka/catalog/annual/tiramisu-1.png"
     ]
   ],
-  "set-eclairs": [["muka/catalog/sets/eclairs.png", "muka/catalog/sets/eclairs-angle.png"]],
-  "set-spheres": [["muka/catalog/sets/spheres.png", "muka/catalog/sets/spheres-handle.png"]],
+  "set-eclairs": [["muka/catalog/sets/eclairs.png"]],
+  "set-spheres": [["muka/catalog/sets/spheres.png"]],
   "set-shell-desserts": [["muka/catalog/sets/shell-desserts.png", "muka/catalog/sets/shell-desserts-close.jpg"]],
   "set-nuts": [["muka/catalog/sets/nuts.png"]],
   "set-basket": [["muka/catalog/sets/bread-basket-branded.webp"]]
