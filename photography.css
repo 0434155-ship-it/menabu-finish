@@ -621,7 +621,11 @@
   }
 }
 
-#catalog #grid[data-category="sets"] .set-card:not([data-card="set-basket"]) .ph.catalog-photo { aspect-ratio: 16 / 9; }
+#catalog #grid[data-category="sets"] .set-card:not([data-card="set-basket"]) .ph.catalog-photo {
+  aspect-ratio: 16 / 9;
+  --photo-fit: contain;
+}
+#catalog #grid[data-category="sets"] [data-card="set-basket"] .ph.catalog-photo { aspect-ratio: 3 / 2; }
 
 #catalog #grid[data-category="annual"] [data-card="annual-snowman"] { --photo-focus: 50% 56%; }
 #catalog #grid[data-category="annual"] [data-card="annual-sheep"] { --photo-focus: 50% 57%; }
