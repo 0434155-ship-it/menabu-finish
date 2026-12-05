@@ -62,7 +62,7 @@
     return {
       id: option?.value || form.dataset.item,
       name: group.dataset.category === 'panettones' ? 'Панеттоне — ' + option.textContent.trim()
-        : option?.textContent.trim() || group.querySelector('h3').textContent,
+        : option?.textContent.trim() || form.querySelector('h3').textContent,
       size: (weight === 'large' ? offer.largeWeight : offer.weight) || '1 шт.',
       price: Number(offer[weight || 'base']),
       description: option?.dataset.description
@@ -151,7 +151,16 @@
   selectCategory(0);
 
   function openLinkedProduct() {
-    const key = location.hash.slice(1).replace(/^hp-product-/, '');
+    const hash = location.hash.slice(1);
+    if (hash.startsWith('hp-order-')) {
+      const orderIndex = groups.findIndex(group => group.querySelector('.hp-product-order').id === hash);
+      if (orderIndex >= 0 && groups[orderIndex].hidden) {
+        selectCategory(orderIndex);
+        document.getElementById(hash).scrollIntoView({block:'start'});
+      }
+      return;
+    }
+    const key = hash.replace(/^hp-product-/, '');
     const index = groups.findIndex(group => [...group.querySelectorAll('[data-photo]')].some(photo => photo.dataset.photo === key));
     if (index === -1) return;
     selectCategory(index);
